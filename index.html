@@ -31,6 +31,12 @@
     --warn-bg: #FEF5E7;
     --warn-border: #F5D5A4;
 
+    --sim: #C25E00;
+    --sim-bg: #FFF8EE;
+    --sim-bg-hover: #FFEFD6;
+    --sim-border: #F0B464;
+    --sim-bar: #F59E0B;
+
     --radius: 8px;
     --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
   }
@@ -257,6 +263,92 @@
     border-color: var(--accent);
     color: #FFFFFF;
   }
+  .btn-sim-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1.5px solid var(--sim-border);
+    background: var(--sim-bg);
+    color: var(--sim);
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn-sim-toggle:hover {
+    background: var(--sim-bg-hover);
+    border-color: var(--sim);
+  }
+  .btn-sim-toggle.active {
+    background: var(--sim);
+    border-color: var(--sim);
+    color: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(194,94,0,0.28);
+  }
+  .sim-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* 模拟选课提示横幅 */
+  .sim-banner {
+    max-width: 1320px;
+    margin: 14px auto 0;
+    padding: 0 24px;
+  }
+  .sim-banner-inner {
+    background: var(--sim-bg);
+    border: 1.5px dashed var(--sim-border);
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    font-size: 13px;
+    color: #7C3A00;
+  }
+  .sim-banner-inner.mode-on {
+    border-style: solid;
+    border-color: var(--sim);
+    background: #FFF3E0;
+  }
+  .sim-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .btn-sim-clear {
+    border: 1px solid #E5A95E;
+    background: #FFFFFF;
+    color: #9A4800;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+  }
+  .btn-sim-clear:hover { background: #FEEAD0; border-color: var(--sim); }
+  .btn-sim-done {
+    border: 1px solid var(--sim);
+    background: var(--sim);
+    color: #FFFFFF;
+    padding: 4px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+  }
+  .btn-sim-done:hover { background: #A14D00; }
   .search-input {
     border: 1px solid var(--line-strong);
     border-radius: 6px;
@@ -375,6 +467,7 @@
     color: var(--ok);
   }
   .meter-track {
+    position: relative;
     flex: 1;
     max-width: 240px;
     height: 7px;
@@ -383,12 +476,38 @@
     overflow: hidden;
   }
   .meter-fill {
+    position: relative;
+    z-index: 2;
     height: 100%;
     background: var(--elective);
     border-radius: 99px;
     transition: width 0.2s ease, background 0.2s ease;
   }
+  .meter-fill-sim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    background: repeating-linear-gradient(
+      -45deg,
+      #F59E0B,
+      #F59E0B 5px,
+      #FBBF24 5px,
+      #FBBF24 10px
+    );
+    border-radius: 99px;
+    transition: width 0.2s ease;
+  }
   .section-block.is-met .meter-fill { background: var(--ok); }
+  .section-block.is-sim-met:not(.is-met) {
+    border-color: var(--sim-border);
+  }
+  .status-pill.sim {
+    background: var(--sim-bg);
+    color: var(--sim);
+    border-color: var(--sim-border);
+  }
 
   /* 课程行列表 */
   .course-list-head {
@@ -428,6 +547,17 @@
     background: #F4FBF7;
   }
   .course-row.checked:hover { background: #EBF7F1; }
+  .course-row.simulated {
+    background: var(--sim-bg);
+    box-shadow: inset 3px 0 0 var(--sim-bar);
+  }
+  .course-row.simulated:hover { background: var(--sim-bg-hover); }
+  body.sim-mode .course-row:not(.checked):hover {
+    background: var(--sim-bg);
+  }
+  body.sim-mode .course-row.checked {
+    opacity: 0.72;
+  }
 
   /* 自定义大而清晰的勾选框 */
   .chk-box {
@@ -443,9 +573,15 @@
     flex-shrink: 0;
   }
   .course-row:hover .chk-box { border-color: var(--accent); }
+  body.sim-mode .course-row:not(.checked):hover .chk-box { border-color: var(--sim); }
   .course-row.checked .chk-box {
     background: var(--ok);
     border-color: var(--ok);
+  }
+  .course-row.simulated .chk-box {
+    background: var(--sim-bg);
+    border: 1.8px dashed var(--sim);
+    color: var(--sim);
   }
   .chk-box svg {
     width: 13px;
@@ -461,6 +597,15 @@
     opacity: 1;
     transform: scale(1);
   }
+  .chk-box .sim-mark {
+    display: none;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--sim);
+  }
+  .course-row.simulated .chk-box svg { display: none; }
+  .course-row.simulated .chk-box .sim-mark { display: inline; }
 
   .course-main { min-width: 0; }
   .course-top {
@@ -488,6 +633,11 @@
   .tag-req { background: var(--accent-bg); color: var(--accent); }
   .tag-elec { background: var(--elective-bg); color: var(--elective); }
   .tag-core { background: var(--warn-bg); color: var(--warn); }
+  .tag-sim {
+    background: #FDE8C8;
+    color: #9A4800;
+    border: 1px dashed #E59B38;
+  }
   .tag-opt { background: #EEF2F6; color: #475569; }
   .tag-sem-inline {
     display: none;
@@ -514,6 +664,7 @@
     white-space: nowrap;
   }
   .course-row.checked .course-credit { color: var(--ok); }
+  .course-row.simulated .course-credit { color: var(--sim); }
   .course-sem {
     text-align: right;
     white-space: nowrap;
@@ -756,18 +907,60 @@
     font-weight: 500;
   }
   .hero-bar {
+    position: relative;
     height: 8px;
     background: #E2E8F0;
     border-radius: 99px;
     overflow: hidden;
   }
   .hero-bar-fill {
+    position: relative;
+    z-index: 2;
     height: 100%;
     background: var(--accent);
     border-radius: 99px;
     transition: width 0.25s ease, background 0.25s ease;
   }
+  .hero-bar-sim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    background: #F59E0B;
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
   .summary-hero.all-met .hero-bar-fill { background: var(--ok); }
+  .hero-sim-box {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: var(--sim-bg);
+    border: 1px dashed var(--sim-border);
+    border-radius: 6px;
+    font-size: 12px;
+    color: #7C3A00;
+  }
+  .hero-sim-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+  }
+  .hero-sim-sub {
+    margin-top: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .sim-inline-delta {
+    color: var(--sim);
+    font-weight: 600;
+    margin-left: 4px;
+  }
   .hero-sub {
     margin-top: 8px;
     font-size: 12px;
@@ -827,6 +1020,7 @@
   }
   .mod-nums.ok { color: var(--ok); }
   .mod-mini-bar {
+    position: relative;
     height: 4px;
     background: #E8EEF5;
     border-radius: 99px;
@@ -834,8 +1028,20 @@
     overflow: hidden;
   }
   .mod-mini-fill {
+    position: relative;
+    z-index: 2;
     height: 100%;
     background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.2s ease;
+  }
+  .mod-mini-sim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    background: #F59E0B;
     border-radius: 99px;
     transition: width 0.2s ease;
   }
@@ -911,11 +1117,12 @@
     .dev-grid { grid-template-columns: minmax(0, 1fr); }
     .gened-form input[type="text"] { min-width: 0 !important; width: 100%; }
     .page-footer { padding: 0 12px; }
+    .sim-banner { padding: 0 12px; }
     .footer-star-box { align-items: flex-start; }
   }
 
   @media print {
-    .toolbar-wrap, .top-actions, .gened-form, .btn, .footer-star-box { display: none !important; }
+    .toolbar-wrap, .top-actions, .gened-form, .btn, .footer-star-box, .sim-banner { display: none !important; }
     body { background: #FFFFFF; }
     .workspace { display: block; padding: 0; }
     .sidebar { position: static; margin-bottom: 16px; break-inside: avoid; }
@@ -947,15 +1154,22 @@
 
 <div class="toolbar-wrap">
   <div class="toolbar">
-    <div class="seg-group" role="tablist" aria-label="浏览视图">
-      <button class="seg-btn active" data-view="category">按课程体系</button>
-      <button class="seg-btn" data-view="semester">按学年学期</button>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div class="seg-group" role="tablist" aria-label="浏览视图">
+        <button class="seg-btn active" data-view="category">按课程体系</button>
+        <button class="seg-btn" data-view="semester">按学年学期</button>
+      </div>
+      <button type="button" class="btn-sim-toggle" id="btnSimMode" title="开启后点击课程只做试算标记，不改动已修记录，随时一键清空">
+        <span class="sim-dot" aria-hidden="true"></span>
+        <span id="btnSimLabel">模拟选课</span>
+      </button>
     </div>
 
     <div class="filter-bar">
       <button class="chip active" data-filter="all">全部</button>
       <button class="chip" data-filter="todo">未修</button>
       <button class="chip" data-filter="done">已修</button>
+      <button class="chip" data-filter="sim" id="chipSim">模拟计划</button>
       <button class="chip" data-filter="req">仅必修</button>
       <button class="chip" data-filter="elec">仅选修</button>
       <button class="chip" data-filter="core">仅核心课*</button>
@@ -963,6 +1177,8 @@
     </div>
   </div>
 </div>
+
+<div class="sim-banner" id="simBanner" style="display:none"></div>
 
 <main class="workspace">
   <div id="mainContent"></div>
@@ -977,11 +1193,15 @@
         <span class="hero-big" id="heroEffective">0</span>
         <span class="hero-denom">/ 158 学分</span>
       </div>
-      <div class="hero-bar"><div class="hero-bar-fill" id="heroBarFill" style="width:0%"></div></div>
+      <div class="hero-bar">
+        <div class="hero-bar-sim" id="heroBarSim" style="width:0%"></div>
+        <div class="hero-bar-fill" id="heroBarFill" style="width:0%"></div>
+      </div>
       <div class="hero-sub">
         <span>实修总计：<strong id="heroRaw">0</strong> 学分</span>
         <span>还差：<strong id="heroRemain">158</strong> 学分</span>
       </div>
+      <div class="hero-sim-box" id="heroSimBox" style="display:none"></div>
     </div>
 
     <div class="mod-list" id="sidebarModules"></div>
@@ -1018,7 +1238,9 @@ const SEMESTER_ORDER = [["一(秋)", "大一秋季学期 一(秋)"], ["一(春)"
 const STORAGE_KEY = "ouc_applied_chem_2024_progress_v1";
 
 const DEFAULT_STATE = {
-  checked: {},          // courseId -> true
+  checked: {},          // courseId -> true（真实已修）
+  simulated: {},        // courseId -> true（模拟选课试算，独立于已修）
+  simMode: false,       // 当前是否处于“模拟选课模式”
   engTrack: "1to4",     // "1to4"（大英Ⅰ~Ⅳ）或 "34ext"（大英Ⅲ、Ⅳ + 2门拓展类）
   genEdItems: [],       // [{id, name, credits, module, aesthetic}]
   genEdQuickCredits: 0, // 直接快速增减的通识学分（不逐门填写时用）
@@ -1040,6 +1262,8 @@ function loadState() {
     const merged = {
       ...structuredClone(DEFAULT_STATE),
       ...parsed,
+      simulated: { ...(parsed.simulated || {}) },
+      simMode: false, // 每次新打开默认回到记录已修模式，避免误操作
       genEdModules: { ...DEFAULT_STATE.genEdModules, ...(parsed.genEdModules || {}) },
       dev: { ...DEFAULT_STATE.dev, ...(parsed.dev || {}) }
     };
@@ -1063,6 +1287,7 @@ function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       checked: state.checked,
+      simulated: state.simulated,
       engTrack: state.engTrack,
       genEdItems: state.genEdItems,
       genEdQuickCredits: state.genEdQuickCredits,
@@ -1091,39 +1316,56 @@ function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
 }
 
-// 精准核算各模块学分
+// 精准核算各模块学分（实修与模拟选课完全隔离，互不污染）
 function computeProgress() {
   const byBucket = {};
+  let simCount = 0;
+  let simRawTotal = 0;
+
   for (const c of COURSES) {
     if (!isCourseInActiveTrack(c)) continue;
-    if (!byBucket[c.bucket]) byBucket[c.bucket] = { raw: 0, courses: [] };
+    if (!byBucket[c.bucket]) byBucket[c.bucket] = { raw: 0, simRaw: 0, courses: [] };
     byBucket[c.bucket].courses.push(c);
     if (state.checked[c.id]) {
       byBucket[c.bucket].raw += c.credits;
+    } else if (state.simulated[c.id]) {
+      byBucket[c.bucket].simRaw += c.credits;
+      simCount += 1;
+      simRawTotal += c.credits;
     }
   }
 
-  // 公共基础必修分项（每项封顶，避免计算机两门都选或外语多选虚抵其他必修）
-  const pubPolRaw = byBucket.pub_politics.raw;
+  const getB = k => byBucket[k] || { raw: 0, simRaw: 0 };
+
+  // 公共基础必修分项（分别核算实修与模拟后合并有效学分）
+  const pubPolRaw = getB("pub_politics").raw;
   const pubPolEff = Math.min(17, pubPolRaw);
+  const pubPolProjEff = Math.min(17, pubPolRaw + getB("pub_politics").simRaw);
 
-  const pubPeRaw = byBucket.pub_pe_mil.raw;
+  const pubPeRaw = getB("pub_pe_mil").raw;
   const pubPeEff = Math.min(8, pubPeRaw);
+  const pubPeProjEff = Math.min(8, pubPeRaw + getB("pub_pe_mil").simRaw);
 
-  const pubLangRaw = byBucket.pub_lang.raw;
+  const pubLangRaw = getB("pub_lang").raw;
   const pubLangEff = Math.min(8, pubLangRaw);
+  const pubLangProjEff = Math.min(8, pubLangRaw + getB("pub_lang").simRaw);
 
-  const pubMathRaw = byBucket.pub_math.raw;
+  const pubMathRaw = getB("pub_math").raw;
   const pubMathEff = Math.min(14, pubMathRaw);
+  const pubMathProjEff = Math.min(14, pubMathRaw + getB("pub_math").simRaw);
 
-  const pubCsRaw = byBucket.pub_cs.raw;
+  const pubCsRaw = getB("pub_cs").raw;
   const pubCsEff = Math.min(3, pubCsRaw); // Python / C语言二选一
+  const pubCsProjEff = Math.min(3, pubCsRaw + getB("pub_cs").simRaw);
 
-  const pubPhysRaw = byBucket.pub_phys.raw;
+  const pubPhysRaw = getB("pub_phys").raw;
   const pubPhysEff = Math.min(7.5, pubPhysRaw);
+  const pubPhysProjEff = Math.min(7.5, pubPhysRaw + getB("pub_phys").simRaw);
 
   const pubRaw = pubPolRaw + pubPeRaw + pubLangRaw + pubMathRaw + pubCsRaw + pubPhysRaw;
   const pubEff = pubPolEff + pubPeEff + pubLangEff + pubMathEff + pubCsEff + pubPhysEff;
+  const pubSimRaw = getB("pub_politics").simRaw + getB("pub_pe_mil").simRaw + getB("pub_lang").simRaw + getB("pub_math").simRaw + getB("pub_cs").simRaw + getB("pub_phys").simRaw;
+  const pubProjEff = pubPolProjEff + pubPeProjEff + pubLangProjEff + pubMathProjEff + pubCsProjEff + pubPhysProjEff;
 
   // 通识教育选修（9学分 + 三模块 + 美育>=2）
   const genEdListCredits = state.genEdItems.reduce((s, it) => s + Number(it.credits || 0), 0);
@@ -1137,20 +1379,32 @@ function computeProgress() {
   const genEdRulesMet = hasSci && hasSoc && hasLit && hasAesthetic;
 
   // 学科基础必修（39.5学分）
-  const discRaw = byBucket.disc_req.raw;
+  const discRaw = getB("disc_req").raw;
+  const discSimRaw = getB("disc_req").simRaw;
   const discEff = Math.min(39.5, discRaw);
+  const discProjEff = Math.min(39.5, discRaw + discSimRaw);
 
   // 专业知识必修（12.5）& 专业知识选修（11.5）
-  const profReqRaw = byBucket.prof_req.raw;
+  const profReqRaw = getB("prof_req").raw;
+  const profReqSimRaw = getB("prof_req").simRaw;
   const profReqEff = Math.min(12.5, profReqRaw);
-  const profElecRaw = byBucket.prof_elec.raw;
+  const profReqProjEff = Math.min(12.5, profReqRaw + profReqSimRaw);
+
+  const profElecRaw = getB("prof_elec").raw;
+  const profElecSimRaw = getB("prof_elec").simRaw;
   const profElecEff = Math.min(11.5, profElecRaw);
+  const profElecProjEff = Math.min(11.5, profElecRaw + profElecSimRaw);
 
   // 工作技能必修（17）& 工作技能选修（6）
-  const skillReqRaw = byBucket.skill_req.raw;
+  const skillReqRaw = getB("skill_req").raw;
+  const skillReqSimRaw = getB("skill_req").simRaw;
   const skillReqEff = Math.min(17, skillReqRaw);
-  const skillElecRaw = byBucket.skill_elec.raw;
+  const skillReqProjEff = Math.min(17, skillReqRaw + skillReqSimRaw);
+
+  const skillElecRaw = getB("skill_elec").raw;
+  const skillElecSimRaw = getB("skill_elec").simRaw;
   const skillElecEff = Math.min(6, skillElecRaw);
+  const skillElecProjEff = Math.min(6, skillElecRaw + skillElecSimRaw);
 
   // 学生发展模块（5学分：创新2 + 心理2 + 职业1）
   const devInnov = Math.min(2, Number(state.dev.innov || 0));
@@ -1167,18 +1421,22 @@ function computeProgress() {
   const totalEff = pubEff + genEdEff + discEff + profReqEff + profElecEff + skillReqEff + skillElecEff + devEff;
   const remain = Math.max(0, Math.round((158 - totalEff) * 10) / 10);
 
+  const projTotalEff = pubProjEff + genEdEff + discProjEff + profReqProjEff + profElecProjEff + skillReqProjEff + skillElecProjEff + devEff;
+  const projRemain = Math.max(0, Math.round((158 - projTotalEff) * 10) / 10);
+
   const allMet = remain === 0 && genEdRulesMet && intlMet;
 
   return {
-    pub: { raw: pubRaw, eff: pubEff, req: 57.5, sub: { pubPolEff, pubPeEff, pubLangEff, pubLangRaw, pubMathEff, pubCsEff, pubCsRaw, pubPhysEff } },
-    genEd: { raw: genEdRaw, eff: genEdEff, req: 9, hasSci, hasSoc, hasLit, hasAesthetic, rulesMet: genEdRulesMet },
-    disc: { raw: discRaw, eff: discEff, req: 39.5 },
-    profReq: { raw: profReqRaw, eff: profReqEff, req: 12.5 },
-    profElec: { raw: profElecRaw, eff: profElecEff, req: 11.5 },
-    skillReq: { raw: skillReqRaw, eff: skillReqEff, req: 17 },
-    skillElec: { raw: skillElecRaw, eff: skillElecEff, req: 6 },
-    dev: { raw: devRaw, eff: devEff, req: 5 },
+    pub: { raw: pubRaw, simRaw: pubSimRaw, eff: pubEff, projEff: pubProjEff, req: 57.5, sub: { pubPolEff, pubPeEff, pubLangEff, pubLangRaw, pubMathEff, pubCsEff, pubCsRaw, pubPhysEff } },
+    genEd: { raw: genEdRaw, simRaw: 0, eff: genEdEff, projEff: genEdEff, req: 9, hasSci, hasSoc, hasLit, hasAesthetic, rulesMet: genEdRulesMet },
+    disc: { raw: discRaw, simRaw: discSimRaw, eff: discEff, projEff: discProjEff, req: 39.5 },
+    profReq: { raw: profReqRaw, simRaw: profReqSimRaw, eff: profReqEff, projEff: profReqProjEff, req: 12.5 },
+    profElec: { raw: profElecRaw, simRaw: profElecSimRaw, eff: profElecEff, projEff: profElecProjEff, req: 11.5 },
+    skillReq: { raw: skillReqRaw, simRaw: skillReqSimRaw, eff: skillReqEff, projEff: skillReqProjEff, req: 17 },
+    skillElec: { raw: skillElecRaw, simRaw: skillElecSimRaw, eff: skillElecEff, projEff: skillElecProjEff, req: 6 },
+    dev: { raw: devRaw, simRaw: 0, eff: devEff, projEff: devEff, req: 5 },
     intl: { val: intl, req: 2, met: intlMet },
+    sim: { count: simCount, rawTotal: simRawTotal, projTotalEff, projRemain },
     totalRaw,
     totalEff,
     remain,
@@ -1190,11 +1448,17 @@ function isCourseDone(c) {
   return !!state.checked[c.id];
 }
 
+function isCourseSim(c) {
+  return !state.checked[c.id] && !!state.simulated[c.id];
+}
+
 function passesFilter(c) {
   if (!isCourseInActiveTrack(c)) return false;
   const done = isCourseDone(c);
+  const sim = isCourseSim(c);
   if (state.filter === "done" && !done) return false;
   if (state.filter === "todo" && done) return false;
+  if (state.filter === "sim" && !sim) return false;
   if (state.filter === "req" && c.req !== "必修") return false;
   if (state.filter === "elec" && c.req !== "选修") return false;
   if (state.filter === "core" && !c.isCore) return false;
@@ -1208,6 +1472,7 @@ function passesFilter(c) {
 
 function renderCourseRow(c) {
   const done = isCourseDone(c);
+  const sim = isCourseSim(c);
   const hoursParts = [];
   if (c.lec) hoursParts.push(`讲授${c.lec}h`);
   if (c.prac) hoursParts.push(`实践${/^\d+$/.test(c.prac) ? c.prac + "h" : c.prac}`);
@@ -1221,6 +1486,9 @@ function renderCourseRow(c) {
   if (c.isCore) {
     tags.push(`<span class="tag tag-core">核心课*</span>`);
   }
+  if (sim) {
+    tags.push(`<span class="tag tag-sim">模拟选课</span>`);
+  }
 
   const metaParts = [
     `<span>代码 ${c.code}</span>`,
@@ -1231,10 +1499,12 @@ function renderCourseRow(c) {
 
   const semShort = c.semGrp === "四年弹性修读" ? (c.code === "00810120系列" ? "本科四年获得" : "四年不断线") : c.semGrp;
 
+  const rowCls = done ? "checked" : (sim ? "simulated" : "");
   return `
-    <li class="course-row ${done ? "checked" : ""}" data-id="${c.id}" onclick="toggleCourse('${c.id}')">
+    <li class="course-row ${rowCls}" data-id="${c.id}" onclick="handleCourseClick('${c.id}')">
       <span class="chk-box" role="checkbox" aria-checked="${done}">
         <svg viewBox="0 0 16 16"><polyline points="3.2 8.5 6.6 11.8 13 4.6"/></svg>
+        <span class="sim-mark">试</span>
       </span>
       <div class="course-main">
         <div class="course-top">
@@ -1272,22 +1542,41 @@ function renderCourseRowsWithEngSwitch(visibleList) {
   }).join("");
 }
 
-function renderElectiveMeter(raw, req) {
-  const pct = Math.min(100, Math.round((raw / req) * 100));
+function renderElectiveMeter(raw, req, simRaw = 0) {
+  const realPct = Math.min(100, Math.round((raw / req) * 100));
+  const projRaw = Math.round((raw + simRaw) * 10) / 10;
+  const projPct = Math.min(100, Math.round((projRaw / req) * 100));
   const remain = Math.max(0, Math.round((req - raw) * 10) / 10);
+  const projRemain = Math.max(0, Math.round((req - projRaw) * 10) / 10);
   const extra = Math.max(0, Math.round((raw - req) * 10) / 10);
-  const text = remain === 0
-    ? `✓ 已修够 ${fmt(req)} 学分要求${extra > 0 ? `（另超修 +${fmt(extra)} 学分，已按 ${fmt(req)} 学分计入总要求）` : ""}`
-    : `选修累计 ${fmt(raw)} / ${fmt(req)} 学分，还差 ${fmt(remain)} 学分即可达标`;
+  const projExtra = Math.max(0, Math.round((projRaw - req) * 10) / 10);
+
+  let text = "";
+  if (remain === 0) {
+    text = `✓ 已实修够 ${fmt(req)} 学分要求${extra > 0 ? `（另超修 +${fmt(extra)} 学分，已按 ${fmt(req)} 学分计入总要求）` : ""}`;
+    if (simRaw > 0) text += `；另模拟 +${fmt(simRaw)} 分`;
+  } else if (simRaw > 0) {
+    if (projRemain === 0) {
+      text = `实修 ${fmt(raw)} 分 + 模拟 ${fmt(simRaw)} 分 = ${fmt(projRaw)} / ${fmt(req)} 分（模拟方案已达标 ✓${projExtra > 0 ? `，超出 +${fmt(projExtra)} 分` : ""}）`;
+    } else {
+      text = `实修 ${fmt(raw)} 分 + 模拟 ${fmt(simRaw)} 分 = ${fmt(projRaw)} / ${fmt(req)} 分（模拟后仍差 ${fmt(projRemain)} 分）`;
+    }
+  } else {
+    text = `选修累计 ${fmt(raw)} / ${fmt(req)} 学分，还差 ${fmt(remain)} 学分即可达标`;
+  }
+
   return `
     <div class="elective-meter">
       <span>${text}</span>
-      <div class="meter-track"><div class="meter-fill" style="width:${pct}%"></div></div>
+      <div class="meter-track">
+        ${simRaw > 0 ? `<div class="meter-fill-sim" style="width:${projPct}%"></div>` : ""}
+        <div class="meter-fill" style="width:${realPct}%"></div>
+      </div>
     </div>`;
 }
 
 function renderGenEdBlock(p) {
-  if (state.filter === "req" || state.filter === "core") return "";
+  if (state.filter === "req" || state.filter === "core" || state.filter === "sim") return "";
   if (state.search && !"通识教育选修课程科学进步当代社会文学经典美育".includes(state.search.trim())) return "";
 
   const met = p.genEd.eff >= 9 && p.genEd.rulesMet;
@@ -1372,7 +1661,7 @@ function renderGenEdBlock(p) {
 }
 
 function renderDevAndIntlBlock(p) {
-  if (state.filter === "elec" || state.filter === "core") return "";
+  if (state.filter === "elec" || state.filter === "core" || state.filter === "sim") return "";
   if (state.search && !"学生发展模块创新教育实践心理健康教育职业发展教育第二课堂国际化教育学分".includes(state.search.trim())) return "";
 
   const allDone = p.dev.eff >= 5 && p.intl.met;
@@ -1444,7 +1733,9 @@ function renderCategoryView(p) {
       isElective: true,
       reqCredits: 11.5,
       rawCredits: p.profElec.raw,
+      simRawCredits: p.profElec.simRaw,
       effCredits: p.profElec.eff,
+      projEffCredits: p.profElec.projEff,
       courses: COURSES.filter(c => c.bucket === "prof_elec")
     },
     {
@@ -1454,7 +1745,9 @@ function renderCategoryView(p) {
       isElective: true,
       reqCredits: 6,
       rawCredits: p.skillElec.raw,
+      simRawCredits: p.skillElec.simRaw,
       effCredits: p.skillElec.eff,
+      projEffCredits: p.skillElec.projEff,
       courses: COURSES.filter(c => c.bucket === "skill_elec")
     },
     {
@@ -1464,7 +1757,9 @@ function renderCategoryView(p) {
       isElective: false,
       reqCredits: 57.5,
       rawCredits: p.pub.raw,
+      simRawCredits: p.pub.simRaw,
       effCredits: p.pub.eff,
+      projEffCredits: p.pub.projEff,
       courses: COURSES.filter(c => c.layer === "公共基础及通识教育层面" && isCourseInActiveTrack(c))
     },
     {
@@ -1474,7 +1769,9 @@ function renderCategoryView(p) {
       isElective: false,
       reqCredits: 39.5,
       rawCredits: p.disc.raw,
+      simRawCredits: p.disc.simRaw,
       effCredits: p.disc.eff,
+      projEffCredits: p.disc.projEff,
       courses: COURSES.filter(c => c.bucket === "disc_req")
     },
     {
@@ -1484,7 +1781,9 @@ function renderCategoryView(p) {
       isElective: false,
       reqCredits: 12.5,
       rawCredits: p.profReq.raw,
+      simRawCredits: p.profReq.simRaw,
       effCredits: p.profReq.eff,
+      projEffCredits: p.profReq.projEff,
       courses: COURSES.filter(c => c.bucket === "prof_req")
     },
     {
@@ -1494,7 +1793,9 @@ function renderCategoryView(p) {
       isElective: false,
       reqCredits: 17,
       rawCredits: p.skillReq.raw,
+      simRawCredits: p.skillReq.simRaw,
       effCredits: p.skillReq.eff,
+      projEffCredits: p.skillReq.projEff,
       courses: COURSES.filter(c => c.bucket === "skill_req")
     }
   ];
@@ -1520,19 +1821,24 @@ function renderCategoryView(p) {
     if (visible.length === 0) continue;
 
     const met = sec.effCredits >= sec.reqCredits;
+    const simMet = !met && sec.projEffCredits >= sec.reqCredits;
     const pillClass = met ? "met" : (sec.isElective ? "elective-pending" : "");
     const pillText = met
       ? `✓ 已达标 ${fmt(sec.rawCredits)} / ${fmt(sec.reqCredits)} 分`
       : `${fmt(sec.effCredits)} / ${fmt(sec.reqCredits)} 分（差 ${fmt(sec.reqCredits - sec.effCredits)}）`;
 
+    const simPill = sec.simRawCredits > 0
+      ? `<span class="status-pill sim">${simMet ? `模拟 +${fmt(sec.simRawCredits)} 分 → 达标 ✓` : `模拟 +${fmt(sec.simRawCredits)} 分`}</span>`
+      : "";
+
     const batchList = sec.courses;
     const allBatchChecked = batchList.length > 0 && isGroupComplete(batchList);
-    const batchBtn = !sec.isElective
+    const batchBtn = (!sec.isElective && !state.simMode)
       ? `<button type="button" class="btn btn-light btn-xs" onclick="toggleGroup('${sec.id}')">${allBatchChecked ? "取消全选" : "全选本组"}</button>`
       : "";
 
     parts.push(`
-      <section class="section-block ${met ? "is-met" : ""}" id="${sec.id}">
+      <section class="section-block ${met ? "is-met" : (simMet ? "is-sim-met" : "")}" id="${sec.id}">
         <div class="section-head">
           <div>
             <div class="sec-title-row">
@@ -1541,11 +1847,12 @@ function renderCategoryView(p) {
             <div class="sec-desc">${sec.desc}</div>
           </div>
           <div class="sec-right">
+            ${simPill}
             <span class="status-pill ${pillClass}">${pillText}</span>
             ${batchBtn}
           </div>
         </div>
-        ${sec.isElective ? renderElectiveMeter(sec.rawCredits, sec.reqCredits) : ""}
+        ${sec.isElective ? renderElectiveMeter(sec.rawCredits, sec.reqCredits, sec.simRawCredits) : ""}
         <div class="course-list-head">
           <span></span>
           <span>课程名称与信息</span>
@@ -1588,7 +1895,7 @@ function renderSemesterView(p) {
             <div class="sec-desc">本学期已勾选 ${fmt(semDoneCredits)} 学分（必修进度 ${doneReqCount}/${reqTargetCount} 门）</div>
           </div>
           <div class="sec-right">
-            ${reqList.length ? `<button type="button" class="btn btn-light btn-xs" onclick="toggleSemesterReq('${semKey}')">${allReqChecked ? "取消本学期必修" : "一键勾本学期必修"}</button>` : ""}
+            ${(reqList.length && !state.simMode) ? `<button type="button" class="btn btn-light btn-xs" onclick="toggleSemesterReq('${semKey}')">${allReqChecked ? "取消本学期必修" : "一键勾本学期必修"}</button>` : ""}
           </div>
         </div>
         <div class="course-list-head">
@@ -1619,7 +1926,25 @@ function renderSidebar(p) {
   document.getElementById("heroRemain").textContent = fmt(p.remain);
 
   const pct = Math.min(100, Math.round((p.totalEff / 158) * 100));
+  const projPct = Math.min(100, Math.round((p.sim.projTotalEff / 158) * 100));
   document.getElementById("heroBarFill").style.width = `${pct}%`;
+  document.getElementById("heroBarSim").style.width = p.sim.count > 0 ? `${projPct}%` : "0%";
+
+  const simBox = document.getElementById("heroSimBox");
+  if (p.sim.count > 0) {
+    simBox.style.display = "block";
+    simBox.innerHTML = `
+      <div class="hero-sim-top">
+        <span>模拟选课：${p.sim.count} 门（+${fmt(p.sim.rawTotal)} 学分）</span>
+        <button type="button" class="btn-sim-clear" onclick="clearSimulated()">清空模拟</button>
+      </div>
+      <div class="hero-sim-sub">
+        <span>模拟后有效：<strong>${fmt(p.sim.projTotalEff)}</strong> / 158 分</span>
+        <span>模拟后还差：<strong>${fmt(p.sim.projRemain)}</strong> 分</span>
+      </div>`;
+  } else {
+    simBox.style.display = "none";
+  }
 
   const badge = document.getElementById("heroBadge");
   if (p.allMet) {
@@ -1635,18 +1960,18 @@ function renderSidebar(p) {
 
   const rows = [
     { group: "选修课达标核对（修够即可）", items: [
-      { id: "sec-prof-elec", name: "专业知识选修", eff: p.profElec.eff, raw: p.profElec.raw, req: 11.5, isElec: true },
-      { id: "sec-skill-elec", name: "工作技能选修", eff: p.skillElec.eff, raw: p.skillElec.raw, req: 6, isElec: true },
-      { id: "sec-gened", name: "通识教育选修", eff: p.genEd.eff, raw: p.genEd.raw, req: 9, isElec: true,
+      { id: "sec-prof-elec", name: "专业知识选修", eff: p.profElec.eff, projEff: p.profElec.projEff, raw: p.profElec.raw, simRaw: p.profElec.simRaw, req: 11.5, isElec: true },
+      { id: "sec-skill-elec", name: "工作技能选修", eff: p.skillElec.eff, projEff: p.skillElec.projEff, raw: p.skillElec.raw, simRaw: p.skillElec.simRaw, req: 6, isElec: true },
+      { id: "sec-gened", name: "通识教育选修", eff: p.genEd.eff, projEff: p.genEd.projEff, raw: p.genEd.raw, simRaw: 0, req: 9, isElec: true,
         extraHint: p.genEd.rulesMet ? "三模块+美育 ✓" : "需满三模块+2分美育" }
     ]},
     { group: "必修课与毕业模块", items: [
-      { id: "sec-pub", name: "公共基础必修", eff: p.pub.eff, raw: p.pub.raw, req: 57.5, isElec: false },
-      { id: "sec-disc", name: "学科基础必修", eff: p.disc.eff, raw: p.disc.raw, req: 39.5, isElec: false },
-      { id: "sec-prof-req", name: "专业知识必修", eff: p.profReq.eff, raw: p.profReq.raw, req: 12.5, isElec: false },
-      { id: "sec-skill-req", name: "工作技能必修", eff: p.skillReq.eff, raw: p.skillReq.raw, req: 17, isElec: false },
-      { id: "sec-dev", name: "学生发展模块", eff: p.dev.eff, raw: p.dev.raw, req: 5, isElec: false },
-      { id: "sec-dev", name: "国际化教育（附加）", eff: Math.min(2, p.intl.val), raw: p.intl.val, req: 2, isElec: false, isAddon: true }
+      { id: "sec-pub", name: "公共基础必修", eff: p.pub.eff, projEff: p.pub.projEff, raw: p.pub.raw, simRaw: p.pub.simRaw, req: 57.5, isElec: false },
+      { id: "sec-disc", name: "学科基础必修", eff: p.disc.eff, projEff: p.disc.projEff, raw: p.disc.raw, simRaw: p.disc.simRaw, req: 39.5, isElec: false },
+      { id: "sec-prof-req", name: "专业知识必修", eff: p.profReq.eff, projEff: p.profReq.projEff, raw: p.profReq.raw, simRaw: p.profReq.simRaw, req: 12.5, isElec: false },
+      { id: "sec-skill-req", name: "工作技能必修", eff: p.skillReq.eff, projEff: p.skillReq.projEff, raw: p.skillReq.raw, simRaw: p.skillReq.simRaw, req: 17, isElec: false },
+      { id: "sec-dev", name: "学生发展模块", eff: p.dev.eff, projEff: p.dev.projEff, raw: p.dev.raw, simRaw: 0, req: 5, isElec: false },
+      { id: "sec-dev", name: "国际化教育（附加）", eff: Math.min(2, p.intl.val), projEff: Math.min(2, p.intl.val), raw: p.intl.val, simRaw: 0, req: 2, isElec: false, isAddon: true }
     ]}
   ];
 
@@ -1654,11 +1979,20 @@ function renderSidebar(p) {
     const itemsHtml = g.items.map(it => {
       const ok = it.eff >= it.req && (!it.extraHint || p.genEd.rulesMet);
       const mpct = Math.min(100, Math.round((it.eff / it.req) * 100));
+      const projMpct = Math.min(100, Math.round((it.projEff / it.req) * 100));
       const rem = Math.max(0, Math.round((it.req - it.eff) * 10) / 10);
+      const projRem = Math.max(0, Math.round((it.req - it.projEff) * 10) / 10);
       const overflow = Math.max(0, Math.round((it.raw - it.req) * 10) / 10);
-      const leftHint = it.extraHint
+
+      let leftHint = it.extraHint
         ? it.extraHint
         : (rem === 0 ? (overflow > 0 ? `已达标（实修${fmt(it.raw)}分）` : "已修够 ✓") : `还差 ${fmt(rem)} 分`);
+      if (it.simRaw > 0 && !ok) {
+        leftHint = projRem === 0
+          ? `模拟 +${fmt(it.simRaw)} 分 → 即可达标 ✓`
+          : `模拟 +${fmt(it.simRaw)} 分 → 仍差 ${fmt(projRem)} 分`;
+      }
+
       return `
         <div class="mod-row" onclick="jumpTo('${it.id}')">
           <div class="mod-row-top">
@@ -1666,12 +2000,13 @@ function renderSidebar(p) {
               <span class="dot ${ok ? "ok" : (it.isElec ? "elec" : "req")}"></span>
               ${it.name}
             </span>
-            <span class="mod-nums ${ok ? "ok" : ""}">${fmt(it.raw)} / ${fmt(it.req)}</span>
+            <span class="mod-nums ${ok ? "ok" : ""}">${fmt(it.raw)}${it.simRaw > 0 ? `<span class="sim-inline-delta">+${fmt(it.simRaw)}</span>` : ""} / ${fmt(it.req)}</span>
           </div>
           <div class="mod-mini-bar">
+            ${it.simRaw > 0 ? `<div class="mod-mini-sim" style="width:${projMpct}%"></div>` : ""}
             <div class="mod-mini-fill ${ok ? "ok" : (it.isElec ? "elec" : "")}" style="width:${mpct}%"></div>
           </div>
-          <div class="mod-hint"><span>${leftHint}</span><span>${mpct}%</span></div>
+          <div class="mod-hint"><span style="${it.simRaw > 0 && !ok ? "color:var(--sim);font-weight:500" : ""}">${leftHint}</span><span>${it.simRaw > 0 && !ok ? projMpct : mpct}%</span></div>
         </div>`;
     }).join("");
     return `<div class="mod-group-label">${g.group}</div>${itemsHtml}`;
@@ -1680,19 +2015,96 @@ function renderSidebar(p) {
   document.getElementById("sidebarModules").innerHTML = html;
 }
 
+function renderSimBanner(p) {
+  const banner = document.getElementById("simBanner");
+  const btn = document.getElementById("btnSimMode");
+  const lbl = document.getElementById("btnSimLabel");
+  const chipSim = document.getElementById("chipSim");
+
+  document.body.classList.toggle("sim-mode", state.simMode);
+  btn.classList.toggle("active", state.simMode);
+  lbl.textContent = state.simMode ? "退出模拟选课" : (p.sim.count > 0 ? `模拟选课 (${p.sim.count})` : "模拟选课");
+  chipSim.textContent = p.sim.count > 0 ? `模拟计划 (${p.sim.count})` : "模拟计划";
+
+  if (!state.simMode && p.sim.count === 0) {
+    banner.style.display = "none";
+    banner.innerHTML = "";
+    return;
+  }
+
+  banner.style.display = "block";
+  if (state.simMode) {
+    banner.innerHTML = `
+      <div class="sim-banner-inner mode-on">
+        <span><strong>模拟选课模式已开启：</strong>现在点击任意未修课程只会标为橙色「模拟选课」，<strong>绝不改动已修记录</strong>。当前已模拟 <strong>${p.sim.count} 门（+${fmt(p.sim.rawTotal)} 学分）</strong>。</span>
+        <div class="sim-banner-actions">
+          ${p.sim.count > 0 ? `<button type="button" class="btn-sim-clear" onclick="clearSimulated()">一键清空模拟</button>` : ""}
+          <button type="button" class="btn-sim-done" onclick="toggleSimMode()">退出模拟模式</button>
+        </div>
+      </div>`;
+  } else {
+    banner.innerHTML = `
+      <div class="sim-banner-inner">
+        <span>当前保留有 <strong>${p.sim.count} 门模拟选课（+${fmt(p.sim.rawTotal)} 学分）</strong>，未计入正式已修学分；点击下方按钮可继续调整或一键清除。</span>
+        <div class="sim-banner-actions">
+          <button type="button" class="btn-sim-clear" onclick="toggleSimMode()">继续模拟选课</button>
+          <button type="button" class="btn-sim-clear" onclick="clearSimulated()">一键清空模拟</button>
+        </div>
+      </div>`;
+  }
+}
+
 function render() {
   const p = computeProgress();
+  renderSimBanner(p);
   const main = document.getElementById("mainContent");
   main.innerHTML = state.view === "category" ? renderCategoryView(p) : renderSemesterView(p);
   renderSidebar(p);
 }
 
 // 交互操作
-window.toggleCourse = function(id) {
+window.toggleSimMode = function() {
+  state.simMode = !state.simMode;
+  if (state.simMode) {
+    showToast("已开启模拟选课：点选课程仅试算，不改已修记录");
+  } else {
+    showToast("已回到记录已修模式");
+  }
+  render();
+};
+
+window.clearSimulated = function() {
+  state.simulated = {};
+  if (state.filter === "sim") {
+    state.filter = "all";
+    syncToolbarUI();
+  }
+  saveState();
+  render();
+  showToast("已清空全部模拟选课，已修记录完好保留");
+};
+
+window.handleCourseClick = function(id) {
+  if (state.simMode) {
+    if (state.checked[id]) {
+      showToast("这门课已标记为「已修」，退出模拟模式后可取消");
+      return;
+    }
+    if (state.simulated[id]) {
+      delete state.simulated[id];
+    } else {
+      state.simulated[id] = true;
+    }
+    saveState();
+    render();
+    return;
+  }
+  // 正常模式：勾选为正式已修时，自动清除该课的模拟标记
   if (state.checked[id]) {
     delete state.checked[id];
   } else {
     state.checked[id] = true;
+    delete state.simulated[id];
   }
   saveState();
   render();
@@ -1842,11 +2254,16 @@ document.getElementById("searchInput").addEventListener("input", e => {
   render();
 });
 
+document.getElementById("btnSimMode").addEventListener("click", () => {
+  window.toggleSimMode();
+});
+
 document.getElementById("btnExport").addEventListener("click", () => {
   const payload = {
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     checked: state.checked,
+    simulated: state.simulated,
     engTrack: state.engTrack,
     genEdItems: state.genEdItems,
     genEdQuickCredits: state.genEdQuickCredits,
@@ -1877,6 +2294,8 @@ document.getElementById("fileImport").addEventListener("change", e => {
       const imported = {
         ...structuredClone(DEFAULT_STATE),
         ...parsed,
+        simulated: { ...(parsed.simulated || {}) },
+        simMode: false,
         genEdModules: { ...DEFAULT_STATE.genEdModules, ...(parsed.genEdModules || {}) },
         dev: { ...DEFAULT_STATE.dev, ...(parsed.dev || {}) },
         view: state.view,
