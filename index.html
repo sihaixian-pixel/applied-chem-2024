@@ -74,6 +74,28 @@
     font-size: 20px;
     font-weight: 600;
     letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ver-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #D8E9FA;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 99px;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: background 0.15s;
+  }
+  .ver-badge:hover {
+    background: rgba(255,255,255,0.22);
+    color: #FFFFFF;
   }
   .title-sub {
     margin-top: 4px;
@@ -1091,6 +1113,148 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* 更新提示框 & 版本日志弹窗 */
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 28, 46, 0.52);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 120;
+  }
+  .modal-mask.open { display: flex; }
+  .modal-card {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 84vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(15, 28, 46, 0.22);
+  }
+  .modal-head {
+    padding: 15px 20px;
+    background: #132A4A;
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .modal-head-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .modal-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: #F59E0B;
+    color: #FFFFFF;
+  }
+  .modal-close {
+    border: none;
+    background: transparent;
+    color: #CBD5E1;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  .modal-close:hover { color: #FFFFFF; background: rgba(255,255,255,0.12); }
+  .modal-body {
+    padding: 16px 20px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .modal-intro {
+    margin: 0 0 12px;
+    padding: 9px 12px;
+    background: var(--accent-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+  .cl-entry {
+    padding: 12px 0;
+    border-bottom: 1px solid #EEF2F6;
+  }
+  .cl-entry:first-child { padding-top: 2px; }
+  .cl-entry:last-child { border-bottom: none; padding-bottom: 2px; }
+  .cl-ver-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .cl-ver {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .cl-date {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cl-list {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .cl-list li {
+    margin-bottom: 5px;
+  }
+  .cl-list li:last-child { margin-bottom: 0; }
+  .cl-list strong { color: var(--ink); }
+  .modal-foot {
+    padding: 12px 20px;
+    background: #F8FAFC;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .modal-foot-left {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .modal-foot-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-primary {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font);
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #0C4B82; }
+
   .repeatable-ctrl { grid-column: 3 / 4; justify-self: end; }
   /* 响应式：中小屏幕侧栏置顶，推荐学期始终显示不隐藏 */
   #mainContent, .sidebar { min-width: 0; }
@@ -1122,7 +1286,7 @@
   }
 
   @media print {
-    .toolbar-wrap, .top-actions, .gened-form, .btn, .footer-star-box, .sim-banner { display: none !important; }
+    .toolbar-wrap, .top-actions, .gened-form, .btn, .footer-star-box, .sim-banner, .modal-mask, .ver-badge { display: none !important; }
     body { background: #FFFFFF; }
     .workspace { display: block; padding: 0; }
     .sidebar { position: static; margin-bottom: 16px; break-inside: avoid; }
@@ -1135,7 +1299,10 @@
 <header class="topbar">
   <div class="topbar-inner">
     <div class="title-wrap">
-      <h1>应用化学方向（2024、2025级适用）修读进度自查表</h1>
+      <h1>
+        <span>应用化学方向（2024、2025级适用）修读进度自查表</span>
+        <button type="button" class="ver-badge" id="btnChangelog" title="查看版本更新日志">v1.3 更新日志</button>
+      </h1>
       <div class="title-sub">中国海洋大学 · 化学专业（070300，理学学士）｜已筛除海洋化学方向专属课程｜勾过的课自动保存在本机浏览器</div>
     </div>
     <div class="top-actions">
@@ -1224,11 +1391,25 @@
         好用请去 GitHub 点个 Star
       </a>
       <span class="footer-repo-hint">
-        发现课程或学分有误？<a href="https://github.com/sihaixian-pixel/applied-chem-2024/issues" target="_blank" rel="noopener noreferrer">提交反馈</a>
+        <a href="javascript:void(0)" onclick="openChangelogModal(false)">版本更新日志 (v1.3)</a> · 发现课程或学分有误？<a href="https://github.com/sihaixian-pixel/applied-chem-2024/issues" target="_blank" rel="noopener noreferrer">提交反馈</a>
       </span>
     </div>
   </div>
 </footer>
+
+<div class="modal-mask" id="changelogModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeChangelogModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-head-title" id="modalTitle">版本更新日志</div>
+      <button type="button" class="modal-close" onclick="closeChangelogModal()" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <span class="modal-foot-left" id="modalFootHint">后续有新版本更新时会自动提醒</span>
+      <div class="modal-foot-btns" id="modalFootBtns"></div>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -1236,6 +1417,49 @@
 const COURSES = [{"id": "c_1_008101101031", "idx": 1, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "008101101031", "name": "思想道德与法治", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "含劳动教育2课时", "engTrack": null}, {"id": "c_2_008101101029", "idx": 2, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "008101101029", "name": "中国近现代史纲要", "credits": 3.0, "creditsDisp": "3", "lec": "32", "prac": "32", "prereq": "", "recSem": "一(春)", "semGrp": "一(春)", "note": "", "engTrack": null}, {"id": "c_3_008101101021", "idx": 3, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "008101101021", "name": "马克思主义基本原理", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "", "engTrack": null}, {"id": "c_4_008101101035", "idx": 4, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "008101101035", "name": "毛泽东思想和中国特色社会主义理论体系概论", "credits": 3.0, "creditsDisp": "3", "lec": "40", "prac": "16", "prereq": "", "recSem": "二(春)", "semGrp": "二(春)", "note": "", "engTrack": null}, {"id": "c_5_008101101037", "idx": 5, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "008101101037", "name": "习近平新时代中国特色社会主义思想概论", "credits": 3.0, "creditsDisp": "3", "lec": "40", "prac": "16", "prereq": "", "recSem": "二(春)", "semGrp": "二(春)", "note": "", "engTrack": null}, {"id": "c_6_00810120系列", "idx": 6, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "00810120系列", "name": "形势与政策（系列课程）", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "", "recSem": "本科四年获得", "semGrp": "四年弹性修读", "note": "本科四年获得", "engTrack": null}, {"id": "c_7_008201101025", "idx": 7, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201101025", "name": "军事训练", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "", "recSem": "一(夏)", "semGrp": "一(夏)", "note": "", "engTrack": null}, {"id": "c_8_008201101027", "idx": 8, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201101027", "name": "军事科学概论", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "", "engTrack": null}, {"id": "c_9_008201103019", "idx": 9, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201103019", "name": "体育Ⅰ（系列课程）", "credits": 1.0, "creditsDisp": "1", "lec": "4", "prac": "28", "prereq": "", "recSem": "四年开课不断线，修满4学分即可", "semGrp": "四年弹性修读", "note": "体育系列共修满4学分", "engTrack": null}, {"id": "c_10_008201103021", "idx": 10, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201103021", "name": "体育Ⅱ（系列课程）", "credits": 1.0, "creditsDisp": "1", "lec": "4", "prac": "28", "prereq": "", "recSem": "四年开课不断线，修满4学分即可", "semGrp": "四年弹性修读", "note": "体育系列共修满4学分", "engTrack": null}, {"id": "c_11_008201103023", "idx": 11, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201103023", "name": "体育Ⅲ（系列课程）", "credits": 1.0, "creditsDisp": "1", "lec": "4", "prac": "28", "prereq": "", "recSem": "四年开课不断线，修满4学分即可", "semGrp": "四年弹性修读", "note": "体育系列共修满4学分", "engTrack": null}, {"id": "c_12_008201103025", "idx": 12, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201103025", "name": "体育Ⅳ（系列课程）", "credits": 1.0, "creditsDisp": "1", "lec": "4", "prac": "28", "prereq": "", "recSem": "四年开课不断线，修满4学分即可", "semGrp": "四年弹性修读", "note": "体育系列共修满4学分", "engTrack": null}, {"id": "c_13_008301101033", "idx": 13, "layer": "公共基础及通识教育层面", "cat": "大学外语类", "bucket": "pub_lang", "req": "必修", "isCore": false, "code": "008301101033", "name": "大学英语Ⅰ", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "32", "prereq": "", "recSem": "四年开课不断线，修满8学分即可", "semGrp": "四年弹性修读", "note": "常规路线修读：大英Ⅰ～Ⅳ共8学分", "engTrack": "1to4"}, {"id": "c_14_008301101035", "idx": 14, "layer": "公共基础及通识教育层面", "cat": "大学外语类", "bucket": "pub_lang", "req": "必修", "isCore": false, "code": "008301101035", "name": "大学英语Ⅱ", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "32", "prereq": "", "recSem": "四年开课不断线，修满8学分即可", "semGrp": "四年弹性修读", "note": "常规路线修读：大英Ⅰ～Ⅳ共8学分", "engTrack": "1to4"}, {"id": "c_15_008301101037", "idx": 15, "layer": "公共基础及通识教育层面", "cat": "大学外语类", "bucket": "pub_lang", "req": "必修", "isCore": false, "code": "008301101037", "name": "大学英语Ⅲ", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "32", "prereq": "", "recSem": "四年开课不断线，修满8学分即可", "semGrp": "四年弹性修读", "note": "两条英语路线均须修读", "engTrack": "both"}, {"id": "c_16_008301101039", "idx": 16, "layer": "公共基础及通识教育层面", "cat": "大学外语类", "bucket": "pub_lang", "req": "必修", "isCore": false, "code": "008301101039", "name": "大学英语Ⅳ", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "32", "prereq": "", "recSem": "四年开课不断线，修满8学分即可", "semGrp": "四年弹性修读", "note": "两条英语路线均须修读", "engTrack": "both"}, {"id": "c_17_008301101135_ext1", "idx": 17, "layer": "公共基础及通识教育层面", "cat": "大学外语类", "bucket": "pub_lang", "req": "必修", "isCore": false, "code": "008301101135", "name": "大学英语拓展类课程（第1门）", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "32", "prereq": "大学英语Ⅲ", "recSem": "四年开课不断线，修满8学分即可", "semGrp": "四年弹性修读", "note": "分级路线修读：大英Ⅲ、Ⅳ + 2门拓展类共8学分", "engTrack": "34ext"}, {"id": "c_17_008301101135_ext2", "idx": 17, "layer": "公共基础及通识教育层面", "cat": "大学外语类", "bucket": "pub_lang", "req": "必修", "isCore": false, "code": "008301101135", "name": "大学英语拓展类课程（第2门）", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "32", "prereq": "大学英语Ⅲ", "recSem": "四年开课不断线，修满8学分即可", "semGrp": "四年弹性修读", "note": "分级路线修读：大英Ⅲ、Ⅳ + 2门拓展类共8学分", "engTrack": "34ext"}, {"id": "c_18_008401101045", "idx": 18, "layer": "公共基础及通识教育层面", "cat": "大学数学类", "bucket": "pub_math", "req": "必修", "isCore": false, "code": "008401101045", "name": "高等数学Ⅱ1", "credits": 6.0, "creditsDisp": "6", "lec": "96", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "", "engTrack": null}, {"id": "c_19_008401101047", "idx": 19, "layer": "公共基础及通识教育层面", "cat": "大学数学类", "bucket": "pub_math", "req": "必修", "isCore": false, "code": "008401101047", "name": "高等数学Ⅱ2", "credits": 5.0, "creditsDisp": "5", "lec": "96", "prac": "", "prereq": "高等数学Ⅱ1", "recSem": "一(春)", "semGrp": "一(春)", "note": "", "engTrack": null}, {"id": "c_20_008401101059", "idx": 20, "layer": "公共基础及通识教育层面", "cat": "大学数学类", "bucket": "pub_math", "req": "必修", "isCore": false, "code": "008401101059", "name": "线性代数", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "高等数学Ⅱ2", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "", "engTrack": null}, {"id": "c_21_008501101119", "idx": 21, "layer": "公共基础及通识教育层面", "cat": "大学计算机类", "bucket": "pub_cs", "req": "必修", "isCore": false, "code": "008501101119", "name": "Python程序设计", "credits": 3.0, "creditsDisp": "3", "lec": "32", "prac": "32", "prereq": "", "recSem": "一(秋)（二选一）", "semGrp": "一(秋)", "note": "与C语言程序设计二选一", "engTrack": null}, {"id": "c_22_008501101127", "idx": 22, "layer": "公共基础及通识教育层面", "cat": "大学计算机类", "bucket": "pub_cs", "req": "必修", "isCore": false, "code": "008501101127", "name": "C语言程序设计", "credits": 3.0, "creditsDisp": "3", "lec": "32", "prac": "32", "prereq": "", "recSem": "一(秋)（二选一）", "semGrp": "一(秋)", "note": "与Python程序设计二选一", "engTrack": null}, {"id": "c_23_008601101093", "idx": 23, "layer": "公共基础及通识教育层面", "cat": "大学物理类", "bucket": "pub_phys", "req": "必修", "isCore": false, "code": "008601101093", "name": "大学物理Ⅲ1", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "高等数学Ⅱ1", "recSem": "一(春)", "semGrp": "一(春)", "note": "", "engTrack": null}, {"id": "c_24_008601102095", "idx": 24, "layer": "公共基础及通识教育层面", "cat": "大学物理类", "bucket": "pub_phys", "req": "必修", "isCore": false, "code": "008601102095", "name": "大学物理实验1", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "", "recSem": "一(春)", "semGrp": "一(春)", "note": "", "engTrack": null}, {"id": "c_25_008601101117", "idx": 25, "layer": "公共基础及通识教育层面", "cat": "大学物理类", "bucket": "pub_phys", "req": "必修", "isCore": false, "code": "008601101117", "name": "大学物理Ⅲ2", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "大学物理Ⅲ1", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "", "engTrack": null}, {"id": "c_26_072302101101", "idx": 26, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101101", "name": "*无机化学I1", "credits": 3.5, "creditsDisp": "3.5", "lec": "56", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "专业核心课", "engTrack": null}, {"id": "c_27_072302102101", "idx": 27, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102101", "name": "*无机化学实验I1", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "专业核心课", "engTrack": null}, {"id": "c_28_072302101121", "idx": 28, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": false, "code": "072302101121", "name": "化学安全与防护", "credits": 1.0, "creditsDisp": "1", "lec": "16", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "", "engTrack": null}, {"id": "c_29_072302101103", "idx": 29, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101103", "name": "*无机化学I2", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "无机化学I1", "recSem": "一(春)", "semGrp": "一(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_30_072302102103", "idx": 30, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102103", "name": "*无机化学实验I2", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "无机化学实验I1", "recSem": "一(春)", "semGrp": "一(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_31_072302101105", "idx": 31, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101105", "name": "*分析化学I", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "无机化学I2", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "专业核心课", "engTrack": null}, {"id": "c_32_072302102105", "idx": 32, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102105", "name": "*分析化学实验I", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "无机化学实验I2", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "专业核心课", "engTrack": null}, {"id": "c_33_072302101127", "idx": 33, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101127", "name": "*有机化学I1", "credits": 4.0, "creditsDisp": "4", "lec": "64", "prac": "", "prereq": "无机化学I2", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "专业核心课", "engTrack": null}, {"id": "c_34_072302102107", "idx": 34, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102107", "name": "*有机化学实验I1", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "无机化学实验I2", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "专业核心课", "engTrack": null}, {"id": "c_35_072302101129", "idx": 35, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101129", "name": "*有机化学I2", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "有机化学I1", "recSem": "二(春)", "semGrp": "二(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_36_072302102109", "idx": 36, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102109", "name": "*有机化学实验I2", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "有机化学实验I1", "recSem": "二(春)", "semGrp": "二(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_37_072302101111", "idx": 37, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101111", "name": "*物理化学I1", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "高等数学Ⅱ2、大学物理Ⅲ2", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业核心课", "engTrack": null}, {"id": "c_38_072302102111", "idx": 38, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102111", "name": "*物理化学实验I1", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "大学物理实验1", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业核心课", "engTrack": null}, {"id": "c_39_072302101113", "idx": 39, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101113", "name": "*物理化学I2", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "物理化学I1", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_40_072302102113", "idx": 40, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102113", "name": "*物理化学实验I2", "credits": 2.5, "creditsDisp": "2.5", "lec": "", "prac": "80", "prereq": "物理化学实验I1", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_41_072302101115", "idx": 41, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101115", "name": "*仪器分析I", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "大学物理Ⅲ2、分析化学I", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_42_072302102201", "idx": 42, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102201", "name": "*仪器分析实验I", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "大学物理实验1、分析化学实验I", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_43_072303101201", "idx": 43, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": false, "code": "072303101201", "name": "新生导航课", "credits": 1.0, "creditsDisp": "1", "lec": "16", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "含劳动教育2课时", "engTrack": null}, {"id": "c_44_072313101101", "idx": 44, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": true, "code": "072313101101", "name": "*结构化学", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "无机化学I2、高等数学Ⅱ2", "recSem": "二(春)", "semGrp": "二(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_45_072312101117", "idx": 45, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": true, "code": "072312101117", "name": "*化工原理II", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "物理化学I1", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_46_072323102267", "idx": 46, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": true, "code": "072323102267", "name": "*化工原理实验II", "credits": 0.5, "creditsDisp": "0.5", "lec": "", "prac": "16", "prereq": "物理化学实验I1", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_47_072313101103", "idx": 47, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": true, "code": "072313101103", "name": "*有机波谱分析", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "有机化学I2", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "engTrack": null}, {"id": "c_48_072313201321", "idx": 48, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": true, "code": "072313201321", "name": "高分子化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "有机化学I2", "recSem": "四(秋)", "semGrp": "四(秋)", "note": "方案第六节列为核心课", "engTrack": null}, {"id": "c_49_072313201101", "idx": 49, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201101", "name": "化学基础讲座", "credits": 1.5, "creditsDisp": "1.5", "lec": "24", "prac": "", "prereq": "", "recSem": "二(夏)", "semGrp": "二(夏)", "note": "专业知识选修需修满11.5学分", "engTrack": null}, {"id": "c_50_072312101119", "idx": 50, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072312101119", "name": "机械制图", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "二(春)", "semGrp": "二(春)", "note": "专业知识选修需修满11.5学分", "engTrack": null}, {"id": "c_51_072303201301", "idx": 51, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072303201301", "name": "化学前沿", "credits": 1.0, "creditsDisp": "1", "lec": "16", "prac": "", "prereq": "", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业知识选修需修满11.5学分", "engTrack": null}, {"id": "c_52_072313201105", "idx": 52, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201105", "name": "配位化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "无机化学I2", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业知识选修需修满11.5学分", "engTrack": null}, {"id": "c_53_072313201107", "idx": 53, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201107", "name": "材料化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业知识选修需修满11.5学分", "engTrack": null}, {"id": "c_54_072313201123", "idx": 54, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201123", "name": "海洋资源化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业特色课；选修需修满11.5学分", "engTrack": null}, {"id": "c_55_072313201109", "idx": 55, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201109", "name": "有机合成化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "有机化学I2", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业知识选修需修满11.5学分", "engTrack": null}, {"id": "c_56_072313201113", "idx": 56, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201113", "name": "精细化学品化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "无机化学I2、有机化学I1", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业知识选修需修满11.5学分", "engTrack": null}, {"id": "c_57_072313201125", "idx": 57, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201125", "name": "催化原理与技术", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "物理化学I2", "recSem": "四(秋)", "semGrp": "四(秋)", "note": "专业知识选修需修满11.5学分", "engTrack": null}, {"id": "c_58_072313201117", "idx": 58, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201117", "name": "应用电化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "物理化学I1", "recSem": "四(秋)", "semGrp": "四(秋)", "note": "专业知识选修需修满11.5学分", "engTrack": null}, {"id": "c_59_072324103993", "idx": 59, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_req", "req": "必修", "isCore": false, "code": "072324103993", "name": "认识实习", "credits": 1.0, "creditsDisp": "1", "lec": "", "prac": "1周", "prereq": "", "recSem": "二(夏)", "semGrp": "二(夏)", "note": "含劳动教育10课时", "engTrack": null}, {"id": "c_60_072304102301", "idx": 60, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_req", "req": "必修", "isCore": false, "code": "072304102301", "name": "化学专业实验", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "无机化学I2", "recSem": "三(夏)", "semGrp": "三(夏)", "note": "", "engTrack": null}, {"id": "c_61_072304102307", "idx": 61, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_req", "req": "必修", "isCore": true, "code": "072304102307", "name": "*海洋学和海洋化学观测实验", "credits": 3.0, "creditsDisp": "3", "lec": "", "prac": "3周", "prereq": "分析化学实验I", "recSem": "三(夏)", "semGrp": "三(夏)", "note": "专业核心课；含劳动教育18课时", "engTrack": null}, {"id": "c_62_072304102305", "idx": 62, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_req", "req": "必修", "isCore": false, "code": "072304102305", "name": "专业综合实验", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "有机化学I2", "recSem": "四(夏)", "semGrp": "四(夏)", "note": "", "engTrack": null}, {"id": "c_63_072304104399", "idx": 63, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_req", "req": "必修", "isCore": false, "code": "072304104399", "name": "毕业论文", "credits": 10.0, "creditsDisp": "10", "lec": "", "prac": "14周", "prereq": "", "recSem": "四(春)", "semGrp": "四(春)", "note": "", "engTrack": null}, {"id": "c_64_072313201135", "idx": 64, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072313201135", "name": "化学信息学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "工作技能选修需修满6学分", "engTrack": null}, {"id": "c_65_072314201101", "idx": 65, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072314201101", "name": "海水分析化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "分析化学I", "recSem": "二(春)", "semGrp": "二(春)", "note": "工作技能选修需修满6学分", "engTrack": null}, {"id": "c_66_072314202103", "idx": 66, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072314202103", "name": "海水分析化学实验", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "分析化学实验I", "recSem": "二(春)", "semGrp": "二(春)", "note": "工作技能选修需修满6学分", "engTrack": null}, {"id": "c_67_072314201105", "idx": 67, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072314201105", "name": "计算机在化学中的应用", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "三(春)", "semGrp": "三(春)", "note": "工作技能选修需修满6学分", "engTrack": null}, {"id": "c_68_072313201111", "idx": 68, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072313201111", "name": "分离与富集", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "分析化学I", "recSem": "三(春)", "semGrp": "三(春)", "note": "工作技能选修需修满6学分", "engTrack": null}, {"id": "c_69_072313201119", "idx": 69, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072313201119", "name": "海洋腐蚀与防护技术", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "物理化学I1", "recSem": "四(秋)", "semGrp": "四(秋)", "note": "工作技能选修需修满6学分", "engTrack": null}];
 const SEMESTER_ORDER = [["一(秋)", "大一秋季学期 一(秋)"], ["一(春)", "大一春季学期 一(春)"], ["一(夏)", "大一夏季学期 一(夏)"], ["二(秋)", "大二秋季学期 二(秋)"], ["二(春)", "大二春季学期 二(春)"], ["二(夏)", "大二夏季学期 二(夏)"], ["三(秋)", "大三秋季学期 三(秋)"], ["三(春)", "大三春季学期 三(春)"], ["三(夏)", "大三夏季学期 三(夏)"], ["四(秋)", "大四秋季学期 四(秋)"], ["四(春)", "大四春季学期 四(春)"], ["四(夏)", "大四夏季学期 四(夏)"], ["四年弹性修读", "四年不断线 / 弹性修读课程"]];
 const STORAGE_KEY = "ouc_applied_chem_2024_progress_v1";
+const SEEN_VER_KEY = "ouc_applied_chem_2024_seen_ver";
+const APP_VERSION = "v1.3";
+
+const CHANGELOG = [
+  {
+    version: "v1.3",
+    date: "2026-12-24",
+    latest: true,
+    items: [
+      "<strong>新增「模拟选课」试算模式：</strong>点顶部橙色「模拟选课」即可试选未修课程（橙色虚线区分），实时预览选修与总学分达标情况，<strong>绝不改动已修记录</strong>，随时一键清空模拟。",
+      "<strong>大学英语拆分为两种实际路线：</strong>支持在「常规：大英Ⅰ～Ⅳ」与「分级：大英Ⅲ、Ⅳ + 拓展类×2」间一键切换，各按 8 学分精准核算，不再混排多余课程。",
+      "<strong>新增版本更新弹窗与完整更新日志：</strong>每次发布新版本首次打开自动提醒，平时点标题旁「v1.3 更新日志」或页脚链接可随时回看。"
+    ]
+  },
+  {
+    version: "v1.2",
+    date: "2026-12-24",
+    latest: false,
+    items: [
+      "<strong>全端醒目展示推荐学期：</strong>宽屏补齐课程列表表头与学期标签，窄屏/分屏/手机端在课程名旁内联展示，不再隐藏。",
+      "<strong>新增开源与声明信息：</strong>顶栏与页脚增加 GitHub 点 Star 与 Issues 反馈入口，补充培养方案依据与本地隐私说明。",
+      "<strong>适用年级标注：</strong>标题明确更新为「2024、2025级适用」。"
+    ]
+  },
+  {
+    version: "v1.1",
+    date: "2026-12-24",
+    latest: false,
+    items: [
+      "<strong>修复移动端响应式对齐：</strong>优化窄屏下的网格列宽，消除横向溢出问题。",
+      "<strong>优化二选一批量勾选：</strong>完善计算机二选一（Python / C语言）在全选本组与学期统计时的判定逻辑。"
+    ]
+  },
+  {
+    version: "v1.0",
+    date: "2026-12-24",
+    latest: false,
+    items: [
+      "<strong>首个正式版本上线：</strong>依据中国海洋大学 2024 级化学专业培养方案筛出应用化学方向全部课程（已剔除海洋化学方向专属课程）。",
+      "<strong>核心核算功能：</strong>支持按课程体系/学年学期双视图勾选、选修课封顶有效学分防虚抵核算、通识三模块与美育校验、学生发展与国际化记录、本机自动保存及 JSON 备份导入导出。"
+    ]
+  }
+];
 
 const DEFAULT_STATE = {
   checked: {},          // courseId -> true（真实已修）
@@ -2329,7 +2553,68 @@ document.getElementById("btnReset").addEventListener("click", () => {
   showToast("已清空全部勾选记录");
 });
 
+document.getElementById("btnChangelog").addEventListener("click", () => {
+  window.openChangelogModal(false);
+});
+
+window.openChangelogModal = function(isAutoNotice = false) {
+  const modal = document.getElementById("changelogModal");
+  const title = document.getElementById("modalTitle");
+  const body = document.getElementById("modalBody");
+  const hint = document.getElementById("modalFootHint");
+  const btns = document.getElementById("modalFootBtns");
+
+  const entriesToShow = isAutoNotice ? [CHANGELOG[0]] : CHANGELOG;
+  title.innerHTML = isAutoNotice
+    ? `<span>本次更新（${APP_VERSION}）</span><span class="modal-tag">NEW</span>`
+    : `<span>版本更新日志</span><span class="modal-tag">${APP_VERSION}</span>`;
+
+  const introHtml = isAutoNotice
+    ? `<div class="modal-intro">本工具已更新至 <strong>${APP_VERSION}</strong>，你的历史勾选记录已自动保留。本次主要更新如下：</div>`
+    : `<div class="modal-intro">记录本工具历次功能完善与修读规则优化；如发现课程或学分有误，欢迎去 GitHub 提交反馈。</div>`;
+
+  const listHtml = entriesToShow.map(entry => `
+    <div class="cl-entry">
+      <div class="cl-ver-row">
+        <span class="cl-ver">${entry.version}${entry.latest ? `<span class="tag tag-req">当前版本</span>` : ""}</span>
+        <span class="cl-date">${entry.date}</span>
+      </div>
+      <ul class="cl-list">
+        ${entry.items.map(it => `<li>${it}</li>`).join("")}
+      </ul>
+    </div>`).join("");
+
+  body.innerHTML = introHtml + listHtml;
+  hint.textContent = isAutoNotice ? "点击「我知道了」后，本版本不再重复弹出" : "所有更新同步托管于 GitHub Pages";
+  btns.innerHTML = isAutoNotice
+    ? `<button type="button" class="btn btn-light" onclick="openChangelogModal(false)">查看全部历史日志</button><button type="button" class="btn-primary" onclick="closeChangelogModal()">我知道了</button>`
+    : `<a class="btn btn-light" style="text-decoration:none" href="https://github.com/sihaixian-pixel/applied-chem-2024/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a><button type="button" class="btn-primary" onclick="closeChangelogModal()">关闭</button>`;
+
+  modal.classList.add("open");
+};
+
+window.closeChangelogModal = function() {
+  document.getElementById("changelogModal").classList.remove("open");
+  try { localStorage.setItem(SEEN_VER_KEY, APP_VERSION); } catch (e) {}
+};
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    const modal = document.getElementById("changelogModal");
+    if (modal && modal.classList.contains("open")) window.closeChangelogModal();
+  }
+});
+
 render();
+
+// 新版本首次打开自动弹出一次更新提示框（关闭后写入 SEEN_VER_KEY，不再反复打扰）
+(function checkShowUpdateNotice() {
+  try {
+    if (localStorage.getItem(SEEN_VER_KEY) !== APP_VERSION) {
+      window.openChangelogModal(true);
+    }
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
