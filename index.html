@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>应用化学方向（2024级）修读进度自查表</title>
+<style>
+  :root {
+    --bg: #F5F7FA;
+    --surface: #FFFFFF;
+    --surface-sub: #F8FAFC;
+    --ink: #132238;
+    --ink-soft: #3B4C63;
+    --muted: #64748B;
+    --line: #DDE4EE;
+    --line-strong: #C3D0E0;
+
+    --accent: #0F5C9E;
+    --accent-bg: #EAF3FB;
+    --accent-border: #BDD8F1;
+
+    --elective: #6246B8;
+    --elective-bg: #F2EEFB;
+    --elective-border: #D5C8F5;
+
+    --ok: #13795B;
+    --ok-bg: #E8F6F0;
+    --ok-border: #B2E0CE;
+
+    --warn: #A8550A;
+    --warn-bg: #FEF5E7;
+    --warn-border: #F5D5A4;
+
+    --radius: 8px;
+    --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 顶部主栏 */
+  .topbar {
+    background: #132A4A;
+    color: #FFFFFF;
+    border-bottom: 1px solid #0C1C33;
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+  }
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .title-sub {
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: #B8CCE4;
+  }
+  .top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.24);
+    background: rgba(255,255,255,0.08);
+    color: #FFFFFF;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.4); }
+  .btn-light {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .btn-light:hover { background: #EDF2F8; border-color: #9FB3C8; }
+  .btn-xs { padding: 3px 9px; font-size: 12px; border-radius: 5px; }
+  .btn-danger-ghost { color: #FFD2D2; border-color: rgba(255,180,180,0.35); }
+  .btn-danger-ghost:hover { background: rgba(220,38,38,0.28); border-color: rgba(255,180,180,0.65); }
+
+  /* 筛选与视图切换条 */
+  .toolbar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  .seg-group {
+    display: inline-flex;
+    background: #EDF1F6;
+    padding: 3px;
+    border-radius: 7px;
+    gap: 2px;
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .seg-btn.active {
+    background: #FFFFFF;
+    color: var(--accent);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(19,34,56,0.08);
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-family: var(--font);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .search-input {
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-family: var(--font);
+    color: var(--ink);
+    width: 190px;
+    background: #FFFFFF;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(15,92,158,0.12); }
+
+  /* 主工作台两栏布局 */
+  .workspace {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px 24px 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 336px;
+    gap: 22px;
+    align-items: start;
+  }
+
+  /* 课程分组面板 */
+  .section-block {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .section-block.is-met {
+    border-color: var(--ok-border);
+  }
+  .section-head {
+    padding: 12px 16px;
+    background: var(--surface-sub);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .section-block.is-met > .section-head {
+    background: #F1FAF5;
+    border-bottom-color: var(--ok-border);
+  }
+  .sec-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sec-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sec-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .sec-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    background: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .status-pill.elective-pending {
+    background: var(--elective-bg);
+    color: var(--elective);
+    border-color: var(--elective-border);
+  }
+  .status-pill.met {
+    background: var(--ok-bg);
+    color: var(--ok);
+    border-color: var(--ok-border);
+  }
+  .status-pill.warn {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border-color: var(--warn-border);
+  }
+
+  /* 选修达标专属进度条 */
+  .elective-meter {
+    padding: 9px 16px;
+    background: #FAF8FE;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .section-block.is-met .elective-meter {
+    background: #F4FBF7;
+    color: var(--ok);
+  }
+  .meter-track {
+    flex: 1;
+    max-width: 240px;
+    height: 7px;
+    background: #E2E8F0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%;
+    background: var(--elective);
+    border-radius: 99px;
+    transition: width 0.2s ease, background 0.2s ease;
+  }
+  .section-block.is-met .meter-fill { background: var(--ok); }
+
+  /* 课程行列表 */
+  .course-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .course-row {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 70px 76px;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #EEF2F6;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.1s ease;
+  }
+  .course-row:last-child { border-bottom: none; }
+  .course-row:hover { background: #F4F8FC; }
+  .course-row.checked {
+    background: #F4FBF7;
+  }
+  .course-row.checked:hover { background: #EBF7F1; }
+
+  /* 自定义大而清晰的勾选框 */
+  .chk-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1.8px solid #A8B8CC;
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.12s ease;
+    flex-shrink: 0;
+  }
+  .course-row:hover .chk-box { border-color: var(--accent); }
+  .course-row.checked .chk-box {
+    background: var(--ok);
+    border-color: var(--ok);
+  }
+  .chk-box svg {
+    width: 13px;
+    height: 13px;
+    stroke: #FFFFFF;
+    stroke-width: 2.6;
+    fill: none;
+    opacity: 0;
+    transform: scale(0.75);
+    transition: all 0.12s ease;
+  }
+  .course-row.checked .chk-box svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .course-main { min-width: 0; }
+  .course-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .course-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .course-row.checked .course-name {
+    color: #2B5E4B;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 4px;
+    line-height: 1.45;
+  }
+  .tag-req { background: var(--accent-bg); color: var(--accent); }
+  .tag-elec { background: var(--elective-bg); color: var(--elective); }
+  .tag-core { background: var(--warn-bg); color: var(--warn); }
+  .tag-opt { background: #EEF2F6; color: #475569; }
+
+  .course-meta {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .course-credit {
+    text-align: right;
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .course-row.checked .course-credit { color: var(--ok); }
+  .course-sem {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* 步进器（用于大学英语拓展类、通识学分、国际化等） */
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: #FFFFFF;
+    overflow: hidden;
+  }
+  .stepper button {
+    border: none;
+    background: #F4F7FA;
+    color: var(--ink);
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .stepper button:hover { background: #E3ECF5; color: var(--accent); }
+  .stepper span {
+    min-width: 44px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: 0 6px;
+  }
+
+  /* 通识选修与学生发展交互区 */
+  .custom-body {
+    padding: 14px 16px;
+  }
+  .rule-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .rule-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    background: #FFFFFF;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    cursor: pointer;
+    user-select: none;
+  }
+  .rule-toggle.checked {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok);
+    font-weight: 600;
+  }
+  .gened-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    align-items: center;
+  }
+  .gened-form input[type="text"],
+  .gened-form input[type="number"],
+  .gened-form select {
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 12.5px;
+    font-family: var(--font);
+    color: var(--ink);
+    background: #FFFFFF;
+  }
+  .gened-list {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gened-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    background: #F4FBF7;
+    border: 1px solid var(--ok-border);
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
+  .gened-del {
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 6px;
+  }
+  .gened-del:hover { color: #DC2626; }
+
+  .dev-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .dev-item {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 12px;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dev-item.met {
+    background: #F4FBF7;
+    border-color: var(--ok-border);
+  }
+  .dev-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dev-name { font-weight: 600; font-size: 13.5px; }
+  .dev-note { font-size: 12px; color: var(--muted); }
+
+  /* 右侧吸顶毕业学分核算面板 */
+  .sidebar {
+    position: sticky;
+    top: 66px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .summary-hero {
+    padding: 16px 18px 14px;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--line);
+  }
+  .summary-hero.all-met {
+    background: #EAF7F0;
+    border-bottom-color: var(--ok-border);
+  }
+  .hero-label {
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hero-num {
+    margin: 4px 0 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero-big {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .summary-hero.all-met .hero-big { color: var(--ok); }
+  .hero-denom {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .hero-bar {
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .hero-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.25s ease, background 0.25s ease;
+  }
+  .summary-hero.all-met .hero-bar-fill { background: var(--ok); }
+  .hero-sub {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mod-list {
+    padding: 8px 12px 12px;
+  }
+  .mod-group-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 8px 6px 4px;
+  }
+  .mod-row {
+    display: block;
+    padding: 7px 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.12s;
+    cursor: pointer;
+  }
+  .mod-row:hover { background: #F1F5F9; }
+  .mod-row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .mod-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #CBD5E1;
+    flex-shrink: 0;
+  }
+  .dot.ok { background: var(--ok); }
+  .dot.elec { background: var(--elective); }
+  .dot.req { background: var(--accent); }
+  .mod-nums {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+  .mod-nums.ok { color: var(--ok); }
+  .mod-mini-bar {
+    height: 4px;
+    background: #E8EEF5;
+    border-radius: 99px;
+    margin-top: 5px;
+    overflow: hidden;
+  }
+  .mod-mini-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    transition: width 0.2s ease;
+  }
+  .mod-mini-fill.elec { background: var(--elective); }
+  .mod-mini-fill.ok { background: var(--ok); }
+  .mod-hint {
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .sidebar-foot {
+    padding: 10px 16px;
+    background: #F8FAFC;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .empty-state {
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  /* 轻提示 Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: #132A4A;
+    color: #FFFFFF;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .repeatable-ctrl { grid-column: 3 / 5; justify-self: end; }
+  /* 响应式：中小屏幕侧栏置顶 */
+  #mainContent, .sidebar { min-width: 0; }
+  @media (max-width: 980px) {
+    .workspace {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 14px 12px 48px;
+    }
+    .sidebar {
+      position: static;
+      order: -1;
+    }
+    .topbar-inner, .toolbar { padding: 12px 14px; }
+    .search-input { width: 100%; }
+    .course-row {
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      padding: 10px 12px;
+    }
+    .repeatable-ctrl { grid-column: 3 / 4; }
+    .course-sem { display: none; }
+    .dev-grid { grid-template-columns: minmax(0, 1fr); }
+    .gened-form input[type="text"] { min-width: 0 !important; width: 100%; }
+  }
+
+  @media print {
+    .toolbar-wrap, .top-actions, .gened-form, .btn { display: none !important; }
+    body { background: #FFFFFF; }
+    .workspace { display: block; padding: 0; }
+    .sidebar { position: static; margin-bottom: 16px; break-inside: avoid; }
+    .section-block { break-inside: avoid-page; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="title-wrap">
+      <h1>应用化学方向（2024级）修读进度自查表</h1>
+      <div class="title-sub">中国海洋大学 · 化学专业（070300，理学学士）｜已筛除海洋化学方向专属课程｜勾过的课自动保存在本机浏览器</div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btnExport">导出进度备份</button>
+      <button class="btn" id="btnImport">导入进度</button>
+      <input type="file" id="fileImport" accept=".json" style="display:none">
+      <button class="btn" onclick="window.print()">打印核对单</button>
+      <button class="btn btn-danger-ghost" id="btnReset">清空全部勾选</button>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar-wrap">
+  <div class="toolbar">
+    <div class="seg-group" role="tablist" aria-label="浏览视图">
+      <button class="seg-btn active" data-view="category">按课程体系</button>
+      <button class="seg-btn" data-view="semester">按学年学期</button>
+    </div>
+
+    <div class="filter-bar">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="todo">未修</button>
+      <button class="chip" data-filter="done">已修</button>
+      <button class="chip" data-filter="req">仅必修</button>
+      <button class="chip" data-filter="elec">仅选修</button>
+      <button class="chip" data-filter="core">仅核心课*</button>
+      <input type="search" class="search-input" id="searchInput" placeholder="搜课程名或代码...">
+    </div>
+  </div>
+</div>
+
+<main class="workspace">
+  <div id="mainContent"></div>
+
+  <aside class="sidebar" aria-label="毕业学分核算面板">
+    <div class="summary-hero" id="summaryHero">
+      <div class="hero-label">
+        <span>毕业要求有效学分</span>
+        <span id="heroBadge" class="status-pill">核对中</span>
+      </div>
+      <div class="hero-num">
+        <span class="hero-big" id="heroEffective">0</span>
+        <span class="hero-denom">/ 158 学分</span>
+      </div>
+      <div class="hero-bar"><div class="hero-bar-fill" id="heroBarFill" style="width:0%"></div></div>
+      <div class="hero-sub">
+        <span>实修总计：<strong id="heroRaw">0</strong> 学分</span>
+        <span>还差：<strong id="heroRemain">158</strong> 学分</span>
+      </div>
+    </div>
+
+    <div class="mod-list" id="sidebarModules"></div>
+
+    <div class="sidebar-foot">
+      核算规则：选修课与二选一/外语拓展按<strong>封顶有效学分</strong>计入158总要求（多修的选修课不会误抵扣尚未完成的必修学分），实修总计同步显示。
+    </div>
+  </aside>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const COURSES = [{"id": "c_1_008101101031", "idx": 1, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "008101101031", "name": "思想道德与法治", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "含劳动教育2课时", "repeatable": false}, {"id": "c_2_008101101029", "idx": 2, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "008101101029", "name": "中国近现代史纲要", "credits": 3.0, "creditsDisp": "3", "lec": "32", "prac": "32", "prereq": "", "recSem": "一(春)", "semGrp": "一(春)", "note": "", "repeatable": false}, {"id": "c_3_008101101021", "idx": 3, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "008101101021", "name": "马克思主义基本原理", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "", "repeatable": false}, {"id": "c_4_008101101035", "idx": 4, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "008101101035", "name": "毛泽东思想和中国特色社会主义理论体系概论", "credits": 3.0, "creditsDisp": "3", "lec": "40", "prac": "16", "prereq": "", "recSem": "二(春)", "semGrp": "二(春)", "note": "", "repeatable": false}, {"id": "c_5_008101101037", "idx": 5, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "008101101037", "name": "习近平新时代中国特色社会主义思想概论", "credits": 3.0, "creditsDisp": "3", "lec": "40", "prac": "16", "prereq": "", "recSem": "二(春)", "semGrp": "二(春)", "note": "", "repeatable": false}, {"id": "c_6_00810120系列", "idx": 6, "layer": "公共基础及通识教育层面", "cat": "思想政治类", "bucket": "pub_politics", "req": "必修", "isCore": false, "code": "00810120系列", "name": "形势与政策（系列课程）", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "", "recSem": "本科四年获得", "semGrp": "四年弹性修读", "note": "本科四年获得", "repeatable": false}, {"id": "c_7_008201101025", "idx": 7, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201101025", "name": "军事训练", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "", "recSem": "一(夏)", "semGrp": "一(夏)", "note": "", "repeatable": false}, {"id": "c_8_008201101027", "idx": 8, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201101027", "name": "军事科学概论", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "", "repeatable": false}, {"id": "c_9_008201103019", "idx": 9, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201103019", "name": "体育Ⅰ（系列课程）", "credits": 1.0, "creditsDisp": "1", "lec": "4", "prac": "28", "prereq": "", "recSem": "四年开课不断线，修满4学分即可", "semGrp": "四年弹性修读", "note": "体育系列共修满4学分", "repeatable": false}, {"id": "c_10_008201103021", "idx": 10, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201103021", "name": "体育Ⅱ（系列课程）", "credits": 1.0, "creditsDisp": "1", "lec": "4", "prac": "28", "prereq": "", "recSem": "四年开课不断线，修满4学分即可", "semGrp": "四年弹性修读", "note": "体育系列共修满4学分", "repeatable": false}, {"id": "c_11_008201103023", "idx": 11, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201103023", "name": "体育Ⅲ（系列课程）", "credits": 1.0, "creditsDisp": "1", "lec": "4", "prac": "28", "prereq": "", "recSem": "四年开课不断线，修满4学分即可", "semGrp": "四年弹性修读", "note": "体育系列共修满4学分", "repeatable": false}, {"id": "c_12_008201103025", "idx": 12, "layer": "公共基础及通识教育层面", "cat": "军事、体育类", "bucket": "pub_pe_mil", "req": "必修", "isCore": false, "code": "008201103025", "name": "体育Ⅳ（系列课程）", "credits": 1.0, "creditsDisp": "1", "lec": "4", "prac": "28", "prereq": "", "recSem": "四年开课不断线，修满4学分即可", "semGrp": "四年弹性修读", "note": "体育系列共修满4学分", "repeatable": false}, {"id": "c_13_008301101033", "idx": 13, "layer": "公共基础及通识教育层面", "cat": "大学外语类", "bucket": "pub_lang", "req": "必修", "isCore": false, "code": "008301101033", "name": "大学英语Ⅰ", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "32", "prereq": "", "recSem": "四年开课不断线，修满8学分即可", "semGrp": "四年弹性修读", "note": "外语系列共修满8学分", "repeatable": false}, {"id": "c_14_008301101035", "idx": 14, "layer": "公共基础及通识教育层面", "cat": "大学外语类", "bucket": "pub_lang", "req": "必修", "isCore": false, "code": "008301101035", "name": "大学英语Ⅱ", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "32", "prereq": "", "recSem": "四年开课不断线，修满8学分即可", "semGrp": "四年弹性修读", "note": "外语系列共修满8学分", "repeatable": false}, {"id": "c_15_008301101037", "idx": 15, "layer": "公共基础及通识教育层面", "cat": "大学外语类", "bucket": "pub_lang", "req": "必修", "isCore": false, "code": "008301101037", "name": "大学英语Ⅲ", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "32", "prereq": "", "recSem": "四年开课不断线，修满8学分即可", "semGrp": "四年弹性修读", "note": "外语系列共修满8学分", "repeatable": false}, {"id": "c_16_008301101039", "idx": 16, "layer": "公共基础及通识教育层面", "cat": "大学外语类", "bucket": "pub_lang", "req": "必修", "isCore": false, "code": "008301101039", "name": "大学英语Ⅳ", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "32", "prereq": "", "recSem": "四年开课不断线，修满8学分即可", "semGrp": "四年弹性修读", "note": "外语系列共修满8学分", "repeatable": false}, {"id": "c_17_008301101135", "idx": 17, "layer": "公共基础及通识教育层面", "cat": "大学外语类", "bucket": "pub_lang", "req": "必修", "isCore": false, "code": "008301101135", "name": "大学英语拓展类课程", "credits": 2.0, "creditsDisp": "2/门次", "lec": "32", "prac": "32", "prereq": "大学英语Ⅲ", "recSem": "四年开课不断线，修满8学分即可", "semGrp": "四年弹性修读", "note": "2学分/门次，外语系列共修满8学分", "repeatable": true}, {"id": "c_18_008401101045", "idx": 18, "layer": "公共基础及通识教育层面", "cat": "大学数学类", "bucket": "pub_math", "req": "必修", "isCore": false, "code": "008401101045", "name": "高等数学Ⅱ1", "credits": 6.0, "creditsDisp": "6", "lec": "96", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "", "repeatable": false}, {"id": "c_19_008401101047", "idx": 19, "layer": "公共基础及通识教育层面", "cat": "大学数学类", "bucket": "pub_math", "req": "必修", "isCore": false, "code": "008401101047", "name": "高等数学Ⅱ2", "credits": 5.0, "creditsDisp": "5", "lec": "96", "prac": "", "prereq": "高等数学Ⅱ1", "recSem": "一(春)", "semGrp": "一(春)", "note": "", "repeatable": false}, {"id": "c_20_008401101059", "idx": 20, "layer": "公共基础及通识教育层面", "cat": "大学数学类", "bucket": "pub_math", "req": "必修", "isCore": false, "code": "008401101059", "name": "线性代数", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "高等数学Ⅱ2", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "", "repeatable": false}, {"id": "c_21_008501101119", "idx": 21, "layer": "公共基础及通识教育层面", "cat": "大学计算机类", "bucket": "pub_cs", "req": "必修", "isCore": false, "code": "008501101119", "name": "Python程序设计", "credits": 3.0, "creditsDisp": "3", "lec": "32", "prac": "32", "prereq": "", "recSem": "一(秋)（二选一）", "semGrp": "一(秋)", "note": "与C语言程序设计二选一", "repeatable": false}, {"id": "c_22_008501101127", "idx": 22, "layer": "公共基础及通识教育层面", "cat": "大学计算机类", "bucket": "pub_cs", "req": "必修", "isCore": false, "code": "008501101127", "name": "C语言程序设计", "credits": 3.0, "creditsDisp": "3", "lec": "32", "prac": "32", "prereq": "", "recSem": "一(秋)（二选一）", "semGrp": "一(秋)", "note": "与Python程序设计二选一", "repeatable": false}, {"id": "c_23_008601101093", "idx": 23, "layer": "公共基础及通识教育层面", "cat": "大学物理类", "bucket": "pub_phys", "req": "必修", "isCore": false, "code": "008601101093", "name": "大学物理Ⅲ1", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "高等数学Ⅱ1", "recSem": "一(春)", "semGrp": "一(春)", "note": "", "repeatable": false}, {"id": "c_24_008601102095", "idx": 24, "layer": "公共基础及通识教育层面", "cat": "大学物理类", "bucket": "pub_phys", "req": "必修", "isCore": false, "code": "008601102095", "name": "大学物理实验1", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "", "recSem": "一(春)", "semGrp": "一(春)", "note": "", "repeatable": false}, {"id": "c_25_008601101117", "idx": 25, "layer": "公共基础及通识教育层面", "cat": "大学物理类", "bucket": "pub_phys", "req": "必修", "isCore": false, "code": "008601101117", "name": "大学物理Ⅲ2", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "大学物理Ⅲ1", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "", "repeatable": false}, {"id": "c_26_072302101101", "idx": 26, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101101", "name": "*无机化学I1", "credits": 3.5, "creditsDisp": "3.5", "lec": "56", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "专业核心课", "repeatable": false}, {"id": "c_27_072302102101", "idx": 27, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102101", "name": "*无机化学实验I1", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "专业核心课", "repeatable": false}, {"id": "c_28_072302101121", "idx": 28, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": false, "code": "072302101121", "name": "化学安全与防护", "credits": 1.0, "creditsDisp": "1", "lec": "16", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "", "repeatable": false}, {"id": "c_29_072302101103", "idx": 29, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101103", "name": "*无机化学I2", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "无机化学I1", "recSem": "一(春)", "semGrp": "一(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_30_072302102103", "idx": 30, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102103", "name": "*无机化学实验I2", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "无机化学实验I1", "recSem": "一(春)", "semGrp": "一(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_31_072302101105", "idx": 31, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101105", "name": "*分析化学I", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "无机化学I2", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "专业核心课", "repeatable": false}, {"id": "c_32_072302102105", "idx": 32, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102105", "name": "*分析化学实验I", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "无机化学实验I2", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "专业核心课", "repeatable": false}, {"id": "c_33_072302101127", "idx": 33, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101127", "name": "*有机化学I1", "credits": 4.0, "creditsDisp": "4", "lec": "64", "prac": "", "prereq": "无机化学I2", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "专业核心课", "repeatable": false}, {"id": "c_34_072302102107", "idx": 34, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102107", "name": "*有机化学实验I1", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "无机化学实验I2", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "专业核心课", "repeatable": false}, {"id": "c_35_072302101129", "idx": 35, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101129", "name": "*有机化学I2", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "有机化学I1", "recSem": "二(春)", "semGrp": "二(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_36_072302102109", "idx": 36, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102109", "name": "*有机化学实验I2", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "有机化学实验I1", "recSem": "二(春)", "semGrp": "二(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_37_072302101111", "idx": 37, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101111", "name": "*物理化学I1", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "高等数学Ⅱ2、大学物理Ⅲ2", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业核心课", "repeatable": false}, {"id": "c_38_072302102111", "idx": 38, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102111", "name": "*物理化学实验I1", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "大学物理实验1", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业核心课", "repeatable": false}, {"id": "c_39_072302101113", "idx": 39, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101113", "name": "*物理化学I2", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "物理化学I1", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_40_072302102113", "idx": 40, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102113", "name": "*物理化学实验I2", "credits": 2.5, "creditsDisp": "2.5", "lec": "", "prac": "80", "prereq": "物理化学实验I1", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_41_072302101115", "idx": 41, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302101115", "name": "*仪器分析I", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "大学物理Ⅲ2、分析化学I", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_42_072302102201", "idx": 42, "layer": "专业教育层面", "cat": "学科基础课程", "bucket": "disc_req", "req": "必修", "isCore": true, "code": "072302102201", "name": "*仪器分析实验I", "credits": 2.0, "creditsDisp": "2", "lec": "", "prac": "64", "prereq": "大学物理实验1、分析化学实验I", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_43_072303101201", "idx": 43, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": false, "code": "072303101201", "name": "新生导航课", "credits": 1.0, "creditsDisp": "1", "lec": "16", "prac": "", "prereq": "", "recSem": "一(秋)", "semGrp": "一(秋)", "note": "含劳动教育2课时", "repeatable": false}, {"id": "c_44_072313101101", "idx": 44, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": true, "code": "072313101101", "name": "*结构化学", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "无机化学I2、高等数学Ⅱ2", "recSem": "二(春)", "semGrp": "二(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_45_072312101117", "idx": 45, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": true, "code": "072312101117", "name": "*化工原理II", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "物理化学I1", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_46_072323102267", "idx": 46, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": true, "code": "072323102267", "name": "*化工原理实验II", "credits": 0.5, "creditsDisp": "0.5", "lec": "", "prac": "16", "prereq": "物理化学实验I1", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_47_072313101103", "idx": 47, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": true, "code": "072313101103", "name": "*有机波谱分析", "credits": 3.0, "creditsDisp": "3", "lec": "48", "prac": "", "prereq": "有机化学I2", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业核心课", "repeatable": false}, {"id": "c_48_072313201321", "idx": 48, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_req", "req": "必修", "isCore": true, "code": "072313201321", "name": "高分子化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "有机化学I2", "recSem": "四(秋)", "semGrp": "四(秋)", "note": "方案第六节列为核心课", "repeatable": false}, {"id": "c_49_072313201101", "idx": 49, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201101", "name": "化学基础讲座", "credits": 1.5, "creditsDisp": "1.5", "lec": "24", "prac": "", "prereq": "", "recSem": "二(夏)", "semGrp": "二(夏)", "note": "专业知识选修需修满11.5学分", "repeatable": false}, {"id": "c_50_072312101119", "idx": 50, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072312101119", "name": "机械制图", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "二(春)", "semGrp": "二(春)", "note": "专业知识选修需修满11.5学分", "repeatable": false}, {"id": "c_51_072303201301", "idx": 51, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072303201301", "name": "化学前沿", "credits": 1.0, "creditsDisp": "1", "lec": "16", "prac": "", "prereq": "", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业知识选修需修满11.5学分", "repeatable": false}, {"id": "c_52_072313201105", "idx": 52, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201105", "name": "配位化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "无机化学I2", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业知识选修需修满11.5学分", "repeatable": false}, {"id": "c_53_072313201107", "idx": 53, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201107", "name": "材料化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业知识选修需修满11.5学分", "repeatable": false}, {"id": "c_54_072313201123", "idx": 54, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201123", "name": "海洋资源化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业特色课；选修需修满11.5学分", "repeatable": false}, {"id": "c_55_072313201109", "idx": 55, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201109", "name": "有机合成化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "有机化学I2", "recSem": "三(秋)", "semGrp": "三(秋)", "note": "专业知识选修需修满11.5学分", "repeatable": false}, {"id": "c_56_072313201113", "idx": 56, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201113", "name": "精细化学品化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "无机化学I2、有机化学I1", "recSem": "三(春)", "semGrp": "三(春)", "note": "专业知识选修需修满11.5学分", "repeatable": false}, {"id": "c_57_072313201125", "idx": 57, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201125", "name": "催化原理与技术", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "物理化学I2", "recSem": "四(秋)", "semGrp": "四(秋)", "note": "专业知识选修需修满11.5学分", "repeatable": false}, {"id": "c_58_072313201117", "idx": 58, "layer": "专业教育层面", "cat": "专业知识课程", "bucket": "prof_elec", "req": "选修", "isCore": false, "code": "072313201117", "name": "应用电化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "物理化学I1", "recSem": "四(秋)", "semGrp": "四(秋)", "note": "专业知识选修需修满11.5学分", "repeatable": false}, {"id": "c_59_072324103993", "idx": 59, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_req", "req": "必修", "isCore": false, "code": "072324103993", "name": "认识实习", "credits": 1.0, "creditsDisp": "1", "lec": "", "prac": "1周", "prereq": "", "recSem": "二(夏)", "semGrp": "二(夏)", "note": "含劳动教育10课时", "repeatable": false}, {"id": "c_60_072304102301", "idx": 60, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_req", "req": "必修", "isCore": false, "code": "072304102301", "name": "化学专业实验", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "无机化学I2", "recSem": "三(夏)", "semGrp": "三(夏)", "note": "", "repeatable": false}, {"id": "c_61_072304102307", "idx": 61, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_req", "req": "必修", "isCore": true, "code": "072304102307", "name": "*海洋学和海洋化学观测实验", "credits": 3.0, "creditsDisp": "3", "lec": "", "prac": "3周", "prereq": "分析化学实验I", "recSem": "三(夏)", "semGrp": "三(夏)", "note": "专业核心课；含劳动教育18课时", "repeatable": false}, {"id": "c_62_072304102305", "idx": 62, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_req", "req": "必修", "isCore": false, "code": "072304102305", "name": "专业综合实验", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "有机化学I2", "recSem": "四(夏)", "semGrp": "四(夏)", "note": "", "repeatable": false}, {"id": "c_63_072304104399", "idx": 63, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_req", "req": "必修", "isCore": false, "code": "072304104399", "name": "毕业论文", "credits": 10.0, "creditsDisp": "10", "lec": "", "prac": "14周", "prereq": "", "recSem": "四(春)", "semGrp": "四(春)", "note": "", "repeatable": false}, {"id": "c_64_072313201135", "idx": 64, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072313201135", "name": "化学信息学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "二(秋)", "semGrp": "二(秋)", "note": "工作技能选修需修满6学分", "repeatable": false}, {"id": "c_65_072314201101", "idx": 65, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072314201101", "name": "海水分析化学", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "分析化学I", "recSem": "二(春)", "semGrp": "二(春)", "note": "工作技能选修需修满6学分", "repeatable": false}, {"id": "c_66_072314202103", "idx": 66, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072314202103", "name": "海水分析化学实验", "credits": 1.5, "creditsDisp": "1.5", "lec": "", "prac": "48", "prereq": "分析化学实验I", "recSem": "二(春)", "semGrp": "二(春)", "note": "工作技能选修需修满6学分", "repeatable": false}, {"id": "c_67_072314201105", "idx": 67, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072314201105", "name": "计算机在化学中的应用", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "", "recSem": "三(春)", "semGrp": "三(春)", "note": "工作技能选修需修满6学分", "repeatable": false}, {"id": "c_68_072313201111", "idx": 68, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072313201111", "name": "分离与富集", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "分析化学I", "recSem": "三(春)", "semGrp": "三(春)", "note": "工作技能选修需修满6学分", "repeatable": false}, {"id": "c_69_072313201119", "idx": 69, "layer": "专业教育层面", "cat": "工作技能课程", "bucket": "skill_elec", "req": "选修", "isCore": false, "code": "072313201119", "name": "海洋腐蚀与防护技术", "credits": 2.0, "creditsDisp": "2", "lec": "32", "prac": "", "prereq": "物理化学I1", "recSem": "四(秋)", "semGrp": "四(秋)", "note": "工作技能选修需修满6学分", "repeatable": false}];
+const SEMESTER_ORDER = [["一(秋)", "大一秋季学期 一(秋)"], ["一(春)", "大一春季学期 一(春)"], ["一(夏)", "大一夏季学期 一(夏)"], ["二(秋)", "大二秋季学期 二(秋)"], ["二(春)", "大二春季学期 二(春)"], ["二(夏)", "大二夏季学期 二(夏)"], ["三(秋)", "大三秋季学期 三(秋)"], ["三(春)", "大三春季学期 三(春)"], ["三(夏)", "大三夏季学期 三(夏)"], ["四(秋)", "大四秋季学期 四(秋)"], ["四(春)", "大四春季学期 四(春)"], ["四(夏)", "大四夏季学期 四(夏)"], ["四年弹性修读", "四年不断线 / 弹性修读课程"]];
+const STORAGE_KEY = "ouc_applied_chem_2024_progress_v1";
+
+const DEFAULT_STATE = {
+  checked: {},          // courseId -> true
+  extEngCount: 0,       // 大学英语拓展类课程修读门次（2学分/门次）
+  genEdItems: [],       // [{id, name, credits, module, aesthetic}]
+  genEdQuickCredits: 0, // 直接快速增减的通识学分（不逐门填写时用）
+  genEdModules: { sci: false, soc: false, lit: false, aesthetic: false },
+  dev: { innov: 0, psych: 0, career: 0, secondClass: false },
+  intlCredits: 0,
+  view: "category",
+  filter: "all",
+  search: ""
+};
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    return {
+      ...structuredClone(DEFAULT_STATE),
+      ...parsed,
+      genEdModules: { ...DEFAULT_STATE.genEdModules, ...(parsed.genEdModules || {}) },
+      dev: { ...DEFAULT_STATE.dev, ...(parsed.dev || {}) }
+    };
+  } catch (e) {
+    return structuredClone(DEFAULT_STATE);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      checked: state.checked,
+      extEngCount: state.extEngCount,
+      genEdItems: state.genEdItems,
+      genEdQuickCredits: state.genEdQuickCredits,
+      genEdModules: state.genEdModules,
+      dev: state.dev,
+      intlCredits: state.intlCredits
+    }));
+  } catch (e) {}
+}
+
+function fmt(n) {
+  const r = Math.round(n * 10) / 10;
+  return Number.isInteger(r) ? String(r) : r.toFixed(1);
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+// 精准核算各模块学分
+function computeProgress() {
+  const byBucket = {};
+  for (const c of COURSES) {
+    if (!byBucket[c.bucket]) byBucket[c.bucket] = { raw: 0, courses: [] };
+    byBucket[c.bucket].courses.push(c);
+    if (c.repeatable) {
+      byBucket[c.bucket].raw += (state.extEngCount || 0) * c.credits;
+    } else if (state.checked[c.id]) {
+      byBucket[c.bucket].raw += c.credits;
+    }
+  }
+
+  // 公共基础必修分项（每项封顶，避免计算机两门都选或外语多选虚抵其他必修）
+  const pubPolRaw = byBucket.pub_politics.raw;
+  const pubPolEff = Math.min(17, pubPolRaw);
+
+  const pubPeRaw = byBucket.pub_pe_mil.raw;
+  const pubPeEff = Math.min(8, pubPeRaw);
+
+  const pubLangRaw = byBucket.pub_lang.raw;
+  const pubLangEff = Math.min(8, pubLangRaw);
+
+  const pubMathRaw = byBucket.pub_math.raw;
+  const pubMathEff = Math.min(14, pubMathRaw);
+
+  const pubCsRaw = byBucket.pub_cs.raw;
+  const pubCsEff = Math.min(3, pubCsRaw); // Python / C语言二选一
+
+  const pubPhysRaw = byBucket.pub_phys.raw;
+  const pubPhysEff = Math.min(7.5, pubPhysRaw);
+
+  const pubRaw = pubPolRaw + pubPeRaw + pubLangRaw + pubMathRaw + pubCsRaw + pubPhysRaw;
+  const pubEff = pubPolEff + pubPeEff + pubLangEff + pubMathEff + pubCsEff + pubPhysEff;
+
+  // 通识教育选修（9学分 + 三模块 + 美育>=2）
+  const genEdListCredits = state.genEdItems.reduce((s, it) => s + Number(it.credits || 0), 0);
+  const genEdRaw = genEdListCredits + Number(state.genEdQuickCredits || 0);
+  const genEdEff = Math.min(9, genEdRaw);
+  const hasSci = state.genEdModules.sci || state.genEdItems.some(i => i.module === "sci");
+  const hasSoc = state.genEdModules.soc || state.genEdItems.some(i => i.module === "soc");
+  const hasLit = state.genEdModules.lit || state.genEdItems.some(i => i.module === "lit");
+  const aestheticCredits = state.genEdItems.filter(i => i.aesthetic).reduce((s, it) => s + Number(it.credits || 0), 0);
+  const hasAesthetic = state.genEdModules.aesthetic || aestheticCredits >= 2;
+  const genEdRulesMet = hasSci && hasSoc && hasLit && hasAesthetic;
+
+  // 学科基础必修（39.5学分）
+  const discRaw = byBucket.disc_req.raw;
+  const discEff = Math.min(39.5, discRaw);
+
+  // 专业知识必修（12.5）& 专业知识选修（11.5）
+  const profReqRaw = byBucket.prof_req.raw;
+  const profReqEff = Math.min(12.5, profReqRaw);
+  const profElecRaw = byBucket.prof_elec.raw;
+  const profElecEff = Math.min(11.5, profElecRaw);
+
+  // 工作技能必修（17）& 工作技能选修（6）
+  const skillReqRaw = byBucket.skill_req.raw;
+  const skillReqEff = Math.min(17, skillReqRaw);
+  const skillElecRaw = byBucket.skill_elec.raw;
+  const skillElecEff = Math.min(6, skillElecRaw);
+
+  // 学生发展模块（5学分：创新2 + 心理2 + 职业1）
+  const devInnov = Math.min(2, Number(state.dev.innov || 0));
+  const devPsych = Math.min(2, Number(state.dev.psych || 0));
+  const devCareer = Math.min(1, Number(state.dev.career || 0));
+  const devRaw = Number(state.dev.innov || 0) + Number(state.dev.psych || 0) + Number(state.dev.career || 0);
+  const devEff = devInnov + devPsych + devCareer;
+
+  // 国际化教育学分（不计入158，独立毕业要求 >= 2）
+  const intl = Number(state.intlCredits || 0);
+  const intlMet = intl >= 2;
+
+  const totalRaw = pubRaw + genEdRaw + discRaw + profReqRaw + profElecRaw + skillReqRaw + skillElecRaw + devRaw;
+  const totalEff = pubEff + genEdEff + discEff + profReqEff + profElecEff + skillReqEff + skillElecEff + devEff;
+  const remain = Math.max(0, Math.round((158 - totalEff) * 10) / 10);
+
+  const allMet = remain === 0 && genEdRulesMet && intlMet;
+
+  return {
+    pub: { raw: pubRaw, eff: pubEff, req: 57.5, sub: { pubPolEff, pubPeEff, pubLangEff, pubLangRaw, pubMathEff, pubCsEff, pubCsRaw, pubPhysEff } },
+    genEd: { raw: genEdRaw, eff: genEdEff, req: 9, hasSci, hasSoc, hasLit, hasAesthetic, rulesMet: genEdRulesMet },
+    disc: { raw: discRaw, eff: discEff, req: 39.5 },
+    profReq: { raw: profReqRaw, eff: profReqEff, req: 12.5 },
+    profElec: { raw: profElecRaw, eff: profElecEff, req: 11.5 },
+    skillReq: { raw: skillReqRaw, eff: skillReqEff, req: 17 },
+    skillElec: { raw: skillElecRaw, eff: skillElecEff, req: 6 },
+    dev: { raw: devRaw, eff: devEff, req: 5 },
+    intl: { val: intl, req: 2, met: intlMet },
+    totalRaw,
+    totalEff,
+    remain,
+    allMet
+  };
+}
+
+function isCourseDone(c) {
+  if (c.repeatable) return (state.extEngCount || 0) > 0;
+  return !!state.checked[c.id];
+}
+
+function passesFilter(c) {
+  const done = isCourseDone(c);
+  if (state.filter === "done" && !done) return false;
+  if (state.filter === "todo" && done) return false;
+  if (state.filter === "req" && c.req !== "必修") return false;
+  if (state.filter === "elec" && c.req !== "选修") return false;
+  if (state.filter === "core" && !c.isCore) return false;
+  if (state.search) {
+    const q = state.search.trim().toLowerCase();
+    const hay = `${c.name} ${c.code} ${c.cat} ${c.prereq} ${c.semGrp}`.toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function renderCourseRow(c) {
+  const done = isCourseDone(c);
+  const hoursParts = [];
+  if (c.lec) hoursParts.push(`讲授${c.lec}h`);
+  if (c.prac) hoursParts.push(`实践${/^\d+$/.test(c.prac) ? c.prac + "h" : c.prac}`);
+
+  const tags = [];
+  if (c.req === "必修") {
+    tags.push(`<span class="tag tag-req">${c.bucket === "pub_cs" ? "必修·二选一" : (c.bucket === "pub_lang" ? "必修·修满8分" : "必修")}</span>`);
+  } else {
+    tags.push(`<span class="tag tag-elec">选修</span>`);
+  }
+  if (c.isCore) {
+    tags.push(`<span class="tag tag-core">核心课*</span>`);
+  }
+
+  const metaParts = [
+    `<span>代码 ${c.code}</span>`,
+    hoursParts.length ? `<span>${hoursParts.join(" / ")}</span>` : "",
+    c.prereq ? `<span>先修：${c.prereq}</span>` : "",
+    c.note ? `<span>${c.note}</span>` : ""
+  ].filter(Boolean).join("");
+
+  if (c.repeatable) {
+    const cnt = state.extEngCount || 0;
+    return `
+      <li class="course-row ${cnt > 0 ? "checked" : ""}" data-repeatable="1">
+        <span class="chk-box" aria-hidden="true">
+          <svg viewBox="0 0 16 16"><polyline points="3.2 8.5 6.6 11.8 13 4.6"/></svg>
+        </span>
+        <div class="course-main">
+          <div class="course-top">
+            <span class="course-name">${c.name}</span>
+            ${tags.join("")}
+            <span class="tag tag-opt">可多次修读 · 2学分/门次</span>
+          </div>
+          <div class="course-meta">${metaParts}</div>
+        </div>
+        <div class="repeatable-ctrl">
+          <div class="stepper" onclick="event.stopPropagation()">
+            <button type="button" onclick="adjustExtEng(-1)" aria-label="减少门次">−</button>
+            <span>${cnt} 门 (${fmt(cnt * 2)}分)</span>
+            <button type="button" onclick="adjustExtEng(1)" aria-label="增加门次">+</button>
+          </div>
+        </div>
+      </li>`;
+  }
+
+  return `
+    <li class="course-row ${done ? "checked" : ""}" data-id="${c.id}" onclick="toggleCourse('${c.id}')">
+      <span class="chk-box" role="checkbox" aria-checked="${done}">
+        <svg viewBox="0 0 16 16"><polyline points="3.2 8.5 6.6 11.8 13 4.6"/></svg>
+      </span>
+      <div class="course-main">
+        <div class="course-top">
+          <span class="course-name">${c.name}</span>
+          ${tags.join("")}
+        </div>
+        <div class="course-meta">${metaParts}</div>
+      </div>
+      <div class="course-credit">${c.creditsDisp} 学分</div>
+      <div class="course-sem">${c.semGrp}</div>
+    </li>`;
+}
+
+function renderElectiveMeter(raw, req) {
+  const pct = Math.min(100, Math.round((raw / req) * 100));
+  const remain = Math.max(0, Math.round((req - raw) * 10) / 10);
+  const extra = Math.max(0, Math.round((raw - req) * 10) / 10);
+  const text = remain === 0
+    ? `✓ 已修够 ${fmt(req)} 学分要求${extra > 0 ? `（另超修 +${fmt(extra)} 学分，已按 ${fmt(req)} 学分计入总要求）` : ""}`
+    : `选修累计 ${fmt(raw)} / ${fmt(req)} 学分，还差 ${fmt(remain)} 学分即可达标`;
+  return `
+    <div class="elective-meter">
+      <span>${text}</span>
+      <div class="meter-track"><div class="meter-fill" style="width:${pct}%"></div></div>
+    </div>`;
+}
+
+function renderGenEdBlock(p) {
+  if (state.filter === "req" || state.filter === "core") return "";
+  if (state.search && !"通识教育选修课程科学进步当代社会文学经典美育".includes(state.search.trim())) return "";
+
+  const met = p.genEd.eff >= 9 && p.genEd.rulesMet;
+  const pillText = met
+    ? `✓ 已达标 ${fmt(p.genEd.raw)} / 9 学分`
+    : (p.genEd.eff >= 9 ? `${fmt(p.genEd.raw)} / 9 分 · 待补模块/美育` : `还差 ${fmt(9 - p.genEd.eff)} 学分`);
+
+  const listHtml = state.genEdItems.length
+    ? `<div class="gened-list">${state.genEdItems.map(it => {
+        const modMap = { sci: "科学进步", soc: "当代社会", lit: "文学经典" };
+        return `<div class="gened-item">
+          <div>
+            <strong>${escapeHtml(it.name)}</strong>
+            <span class="tag tag-elec" style="margin-left:6px">${modMap[it.module] || "通识"}</span>
+            ${it.aesthetic ? `<span class="tag tag-core" style="margin-left:4px">美育</span>` : ""}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <strong style="color:var(--ok)">${fmt(it.credits)} 学分</strong>
+            <button class="gened-del" title="删除" onclick="removeGenEd('${it.id}')">×</button>
+          </div>
+        </div>`;
+      }).join("")}</div>`
+    : "";
+
+  return `
+    <section class="section-block ${met ? "is-met" : ""}" id="sec-gened">
+      <div class="section-head">
+        <div>
+          <div class="sec-title-row">
+            <h2 class="sec-title">通识教育选修课程</h2>
+            <span class="tag tag-elec">选修</span>
+          </div>
+          <div class="sec-desc">最低要求9学分：三个模块各至少修1门，其中至少2学分须为美育类课程</div>
+        </div>
+        <div class="sec-right">
+          <span class="status-pill ${met ? "met" : "elective-pending"}">${pillText}</span>
+        </div>
+      </div>
+      ${renderElectiveMeter(p.genEd.raw, 9)}
+      <div class="custom-body">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <span style="font-size:13px;color:var(--ink-soft);">快速登记通识已修学分（不想逐门填课名可直接点加减）：</span>
+          <div class="stepper">
+            <button type="button" onclick="adjustGenEdQuick(-0.5)">−</button>
+            <span>${fmt(state.genEdQuickCredits)} 分</span>
+            <button type="button" onclick="adjustGenEdQuick(0.5)">+</button>
+          </div>
+        </div>
+
+        <div class="rule-checks">
+          <span class="rule-toggle ${p.genEd.hasSci ? "checked" : ""}" onclick="toggleGenEdMod('sci')">
+            ${p.genEd.hasSci ? "✓" : "○"} 科学进步与科技创新/革命（≥1门）
+          </span>
+          <span class="rule-toggle ${p.genEd.hasSoc ? "checked" : ""}" onclick="toggleGenEdMod('soc')">
+            ${p.genEd.hasSoc ? "✓" : "○"} 当代社会与公民责任（≥1门）
+          </span>
+          <span class="rule-toggle ${p.genEd.hasLit ? "checked" : ""}" onclick="toggleGenEdMod('lit')">
+            ${p.genEd.hasLit ? "✓" : "○"} 文学经典与人类文明（≥1门）
+          </span>
+          <span class="rule-toggle ${p.genEd.hasAesthetic ? "checked" : ""}" onclick="toggleGenEdMod('aesthetic')">
+            ${p.genEd.hasAesthetic ? "✓" : "○"} 美育类课程（≥2学分）
+          </span>
+        </div>
+
+        ${listHtml}
+
+        <form class="gened-form" onsubmit="addGenEdItem(event)">
+          <input type="text" id="geName" placeholder="选填：记录具体通识课名（如 艺术导论）" style="flex:1;min-width:180px;">
+          <select id="geMod">
+            <option value="sci">科学进步模块</option>
+            <option value="soc">当代社会模块</option>
+            <option value="lit">文学经典模块</option>
+          </select>
+          <input type="number" id="geCred" value="2" min="0.5" max="6" step="0.5" style="width:74px;" title="学分">
+          <label style="display:inline-flex;align-items:center;gap:4px;font-size:12.5px;cursor:pointer;">
+            <input type="checkbox" id="geAesthetic"> 美育类
+          </label>
+          <button type="submit" class="btn btn-light btn-xs">+ 添加记录</button>
+        </form>
+      </div>
+    </section>`;
+}
+
+function renderDevAndIntlBlock(p) {
+  if (state.filter === "elec" || state.filter === "core") return "";
+  if (state.search && !"学生发展模块创新教育实践心理健康教育职业发展教育第二课堂国际化教育学分".includes(state.search.trim())) return "";
+
+  const allDone = p.dev.eff >= 5 && p.intl.met;
+  return `
+    <section class="section-block ${allDone ? "is-met" : ""}" id="sec-dev">
+      <div class="section-head">
+        <div>
+          <div class="sec-title-row">
+            <h2 class="sec-title">学生发展模块（5学分）与国际化要求（≥2学分）</h2>
+            <span class="tag tag-req">毕业硬性要求</span>
+          </div>
+          <div class="sec-desc">学生发展模块5学分计入158毕业总学分；国际化2学分为毕业前独立附加要求</div>
+        </div>
+        <div class="sec-right">
+          <span class="status-pill ${p.dev.eff >= 5 ? "met" : ""}">发展模块 ${fmt(p.dev.eff)} / 5</span>
+          <span class="status-pill ${p.intl.met ? "met" : "warn"}">国际化 ${fmt(p.intl.val)} / 2</span>
+        </div>
+      </div>
+      <div class="dev-grid">
+        <div class="dev-item ${state.dev.innov >= 2 ? "met" : ""}">
+          <div class="dev-top">
+            <span class="dev-name">创新教育实践（要求2学分）</span>
+            <div class="stepper">
+              <button type="button" onclick="adjustDev('innov', -0.5)">−</button>
+              <span>${fmt(state.dev.innov)} 分</span>
+              <button type="button" onclick="adjustDev('innov', 0.5)">+</button>
+            </div>
+          </div>
+          <div class="dev-note">学科竞赛、SRDP、大创、科研课题、专利/论文或第二课堂学时认定</div>
+        </div>
+
+        <div class="dev-item ${state.dev.psych >= 2 ? "met" : ""}" style="cursor:pointer" onclick="toggleDevFull('psych', 2)">
+          <div class="dev-top">
+            <span class="dev-name">心理健康教育（要求2学分）</span>
+            <span class="status-pill ${state.dev.psych >= 2 ? "met" : ""}">${state.dev.psych >= 2 ? "✓ 已获2分" : "点击打勾"}</span>
+          </div>
+          <div class="dev-note">由心理健康教育与咨询中心组织实施与认定</div>
+        </div>
+
+        <div class="dev-item ${state.dev.career >= 1 ? "met" : ""}" style="cursor:pointer" onclick="toggleDevFull('career', 1)">
+          <div class="dev-top">
+            <span class="dev-name">职业发展教育（不低于1学分）</span>
+            <span class="status-pill ${state.dev.career >= 1 ? "met" : ""}">${state.dev.career >= 1 ? "✓ 已获1分" : "点击打勾"}</span>
+          </div>
+          <div class="dev-note">通过修读《大学生职业发展教育》Ⅰ、Ⅱ课程获得</div>
+        </div>
+
+        <div class="dev-item ${p.intl.met ? "met" : ""}">
+          <div class="dev-top">
+            <span class="dev-name">国际化教育学分（要求≥2分）</span>
+            <div class="stepper">
+              <button type="button" onclick="adjustIntl(-0.5)">−</button>
+              <span>${fmt(state.intlCredits)} 分</span>
+              <button type="button" onclick="adjustIntl(0.5)">+</button>
+            </div>
+          </div>
+          <div class="dev-note">国际化课程、国际交流、国际化暑期项目、国际化讲座交流等</div>
+        </div>
+      </div>
+    </section>`;
+}
+
+function renderCategoryView(p) {
+  const sections = [
+    {
+      id: "sec-prof-elec",
+      title: "专业知识课程 · 选修（修够11.5学分即达标）",
+      desc: "共开设10门（18.5学分可选），按兴趣任选修满11.5学分即可",
+      isElective: true,
+      reqCredits: 11.5,
+      rawCredits: p.profElec.raw,
+      effCredits: p.profElec.eff,
+      courses: COURSES.filter(c => c.bucket === "prof_elec")
+    },
+    {
+      id: "sec-skill-elec",
+      title: "工作技能课程 · 选修（修够6学分即达标）",
+      desc: "共开设6门（11.5学分可选），任选修满6学分即可",
+      isElective: true,
+      reqCredits: 6,
+      rawCredits: p.skillElec.raw,
+      effCredits: p.skillElec.eff,
+      courses: COURSES.filter(c => c.bucket === "skill_elec")
+    },
+    {
+      id: "sec-pub",
+      title: "公共基础必修课程",
+      desc: `最低要求57.5学分（Python/C语言二选一已计${fmt(p.pub.sub.pubCsEff)}/3分；大学英语系列已计${fmt(p.pub.sub.pubLangEff)}/8分）`,
+      isElective: false,
+      reqCredits: 57.5,
+      rawCredits: p.pub.raw,
+      effCredits: p.pub.eff,
+      courses: COURSES.filter(c => c.layer === "公共基础及通识教育层面")
+    },
+    {
+      id: "sec-disc",
+      title: "学科基础课程（全部必修）",
+      desc: "最低要求39.5学分，含无机、分析、有机、物化、仪器分析及其实验",
+      isElective: false,
+      reqCredits: 39.5,
+      rawCredits: p.disc.raw,
+      effCredits: p.disc.eff,
+      courses: COURSES.filter(c => c.bucket === "disc_req")
+    },
+    {
+      id: "sec-prof-req",
+      title: "专业知识课程 · 必修",
+      desc: "最低要求12.5学分（含结构化学、化工原理II及实验、有机波谱分析、高分子化学等）",
+      isElective: false,
+      reqCredits: 12.5,
+      rawCredits: p.profReq.raw,
+      effCredits: p.profReq.eff,
+      courses: COURSES.filter(c => c.bucket === "prof_req")
+    },
+    {
+      id: "sec-skill-req",
+      title: "工作技能课程 · 必修",
+      desc: "最低要求17学分（认识实习、化学专业实验、海洋观测实验、专业综合实验、毕业论文）",
+      isElective: false,
+      reqCredits: 17,
+      rawCredits: p.skillReq.raw,
+      effCredits: p.skillReq.eff,
+      courses: COURSES.filter(c => c.bucket === "skill_req")
+    }
+  ];
+
+  // 按培养方案自然顺序展示：公共基础 -> 通识选修 -> 学科基础 -> 专业知识(必修/选修) -> 工作技能(必修/选修) -> 学生发展
+  const orderedIds = ["sec-pub", "__GENED__", "sec-disc", "sec-prof-req", "sec-prof-elec", "sec-skill-req", "sec-skill-elec", "__DEV__"];
+  const secMap = Object.fromEntries(sections.map(s => [s.id, s]));
+
+  const parts = [];
+  for (const key of orderedIds) {
+    if (key === "__GENED__") {
+      const html = renderGenEdBlock(p);
+      if (html) parts.push(html);
+      continue;
+    }
+    if (key === "__DEV__") {
+      const html = renderDevAndIntlBlock(p);
+      if (html) parts.push(html);
+      continue;
+    }
+    const sec = secMap[key];
+    const visible = sec.courses.filter(passesFilter);
+    if (visible.length === 0) continue;
+
+    const met = sec.effCredits >= sec.reqCredits;
+    const pillClass = met ? "met" : (sec.isElective ? "elective-pending" : "");
+    const pillText = met
+      ? `✓ 已达标 ${fmt(sec.rawCredits)} / ${fmt(sec.reqCredits)} 分`
+      : `${fmt(sec.effCredits)} / ${fmt(sec.reqCredits)} 分（差 ${fmt(sec.reqCredits - sec.effCredits)}）`;
+
+    const batchList = sec.courses.filter(c => !c.repeatable);
+    const allBatchChecked = batchList.length > 0 && isGroupComplete(batchList);
+    const batchBtn = !sec.isElective
+      ? `<button type="button" class="btn btn-light btn-xs" onclick="toggleGroup('${sec.id}')">${allBatchChecked ? "取消全选" : "全选本组"}</button>`
+      : "";
+
+    parts.push(`
+      <section class="section-block ${met ? "is-met" : ""}" id="${sec.id}">
+        <div class="section-head">
+          <div>
+            <div class="sec-title-row">
+              <h2 class="sec-title">${sec.title}</h2>
+            </div>
+            <div class="sec-desc">${sec.desc}</div>
+          </div>
+          <div class="sec-right">
+            <span class="status-pill ${pillClass}">${pillText}</span>
+            ${batchBtn}
+          </div>
+        </div>
+        ${sec.isElective ? renderElectiveMeter(sec.rawCredits, sec.reqCredits) : ""}
+        <ul class="course-list">
+          ${visible.map(renderCourseRow).join("")}
+        </ul>
+      </section>`);
+  }
+
+  return parts.length ? parts.join("") : `<div class="empty-state">当前筛选条件下没有匹配的课程，试试切换“全部”或清空搜索词。</div>`;
+}
+
+function renderSemesterView(p) {
+  const parts = [];
+  for (const [semKey, semLabel] of SEMESTER_ORDER) {
+    const semAll = COURSES.filter(c => c.semGrp === semKey);
+    const visible = semAll.filter(passesFilter);
+    if (visible.length === 0) continue;
+
+    // 计算本学期必修勾选情况（计算机二选一按1门计）
+    const reqList = semAll.filter(c => c.req === "必修" && !c.repeatable);
+    const hasCs = reqList.some(c => c.bucket === "pub_cs");
+    const reqTargetCount = hasCs ? reqList.length - 1 : reqList.length;
+    const nonCsDoneCount = reqList.filter(c => c.bucket !== "pub_cs" && state.checked[c.id]).length;
+    const csDoneOne = hasCs && reqList.some(c => c.bucket === "pub_cs" && state.checked[c.id]) ? 1 : 0;
+    const doneReqCount = nonCsDoneCount + csDoneOne;
+    const semDoneCredits = semAll.reduce((s, c) => s + (c.repeatable ? (state.extEngCount || 0) * c.credits : (state.checked[c.id] ? c.credits : 0)), 0);
+    const allReqChecked = reqList.length > 0 && isGroupComplete(reqList);
+
+    parts.push(`
+      <section class="section-block ${allReqChecked && reqList.length > 0 ? "is-met" : ""}" id="sem-${semKey}">
+        <div class="section-head">
+          <div>
+            <div class="sec-title-row">
+              <h2 class="sec-title">${semLabel}</h2>
+            </div>
+            <div class="sec-desc">本学期已勾选 ${fmt(semDoneCredits)} 学分（必修进度 ${doneReqCount}/${reqTargetCount} 门）</div>
+          </div>
+          <div class="sec-right">
+            ${reqList.length ? `<button type="button" class="btn btn-light btn-xs" onclick="toggleSemesterReq('${semKey}')">${allReqChecked ? "取消本学期必修" : "一键勾本学期必修"}</button>` : ""}
+          </div>
+        </div>
+        <ul class="course-list">
+          ${visible.map(renderCourseRow).join("")}
+        </ul>
+      </section>`);
+  }
+
+  const ge = renderGenEdBlock(p);
+  if (ge) parts.push(ge);
+  const dev = renderDevAndIntlBlock(p);
+  if (dev) parts.push(dev);
+
+  return parts.length ? parts.join("") : `<div class="empty-state">当前筛选条件下没有匹配的课程。</div>`;
+}
+
+function renderSidebar(p) {
+  const hero = document.getElementById("summaryHero");
+  hero.classList.toggle("all-met", p.allMet);
+  document.getElementById("heroEffective").textContent = fmt(p.totalEff);
+  document.getElementById("heroRaw").textContent = fmt(p.totalRaw);
+  document.getElementById("heroRemain").textContent = fmt(p.remain);
+
+  const pct = Math.min(100, Math.round((p.totalEff / 158) * 100));
+  document.getElementById("heroBarFill").style.width = `${pct}%`;
+
+  const badge = document.getElementById("heroBadge");
+  if (p.allMet) {
+    badge.className = "status-pill met";
+    badge.textContent = "✓ 全部毕业要求已达标";
+  } else if (p.remain === 0) {
+    badge.className = "status-pill warn";
+    badge.textContent = "学分已满 · 待核附加项";
+  } else {
+    badge.className = "status-pill";
+    badge.textContent = `已完成 ${pct}%`;
+  }
+
+  const rows = [
+    { group: "选修课达标核对（修够即可）", items: [
+      { id: "sec-prof-elec", name: "专业知识选修", eff: p.profElec.eff, raw: p.profElec.raw, req: 11.5, isElec: true },
+      { id: "sec-skill-elec", name: "工作技能选修", eff: p.skillElec.eff, raw: p.skillElec.raw, req: 6, isElec: true },
+      { id: "sec-gened", name: "通识教育选修", eff: p.genEd.eff, raw: p.genEd.raw, req: 9, isElec: true,
+        extraHint: p.genEd.rulesMet ? "三模块+美育 ✓" : "需满三模块+2分美育" }
+    ]},
+    { group: "必修课与毕业模块", items: [
+      { id: "sec-pub", name: "公共基础必修", eff: p.pub.eff, raw: p.pub.raw, req: 57.5, isElec: false },
+      { id: "sec-disc", name: "学科基础必修", eff: p.disc.eff, raw: p.disc.raw, req: 39.5, isElec: false },
+      { id: "sec-prof-req", name: "专业知识必修", eff: p.profReq.eff, raw: p.profReq.raw, req: 12.5, isElec: false },
+      { id: "sec-skill-req", name: "工作技能必修", eff: p.skillReq.eff, raw: p.skillReq.raw, req: 17, isElec: false },
+      { id: "sec-dev", name: "学生发展模块", eff: p.dev.eff, raw: p.dev.raw, req: 5, isElec: false },
+      { id: "sec-dev", name: "国际化教育（附加）", eff: Math.min(2, p.intl.val), raw: p.intl.val, req: 2, isElec: false, isAddon: true }
+    ]}
+  ];
+
+  const html = rows.map(g => {
+    const itemsHtml = g.items.map(it => {
+      const ok = it.eff >= it.req && (!it.extraHint || p.genEd.rulesMet);
+      const mpct = Math.min(100, Math.round((it.eff / it.req) * 100));
+      const rem = Math.max(0, Math.round((it.req - it.eff) * 10) / 10);
+      const overflow = Math.max(0, Math.round((it.raw - it.req) * 10) / 10);
+      const leftHint = it.extraHint
+        ? it.extraHint
+        : (rem === 0 ? (overflow > 0 ? `已达标（实修${fmt(it.raw)}分）` : "已修够 ✓") : `还差 ${fmt(rem)} 分`);
+      return `
+        <div class="mod-row" onclick="jumpTo('${it.id}')">
+          <div class="mod-row-top">
+            <span class="mod-name">
+              <span class="dot ${ok ? "ok" : (it.isElec ? "elec" : "req")}"></span>
+              ${it.name}
+            </span>
+            <span class="mod-nums ${ok ? "ok" : ""}">${fmt(it.raw)} / ${fmt(it.req)}</span>
+          </div>
+          <div class="mod-mini-bar">
+            <div class="mod-mini-fill ${ok ? "ok" : (it.isElec ? "elec" : "")}" style="width:${mpct}%"></div>
+          </div>
+          <div class="mod-hint"><span>${leftHint}</span><span>${mpct}%</span></div>
+        </div>`;
+    }).join("");
+    return `<div class="mod-group-label">${g.group}</div>${itemsHtml}`;
+  }).join("");
+
+  document.getElementById("sidebarModules").innerHTML = html;
+}
+
+function render() {
+  const p = computeProgress();
+  const main = document.getElementById("mainContent");
+  main.innerHTML = state.view === "category" ? renderCategoryView(p) : renderSemesterView(p);
+  renderSidebar(p);
+}
+
+// 交互操作
+window.toggleCourse = function(id) {
+  if (state.checked[id]) {
+    delete state.checked[id];
+  } else {
+    state.checked[id] = true;
+  }
+  saveState();
+  render();
+};
+
+window.adjustExtEng = function(delta) {
+  state.extEngCount = Math.max(0, Math.min(8, (state.extEngCount || 0) + delta));
+  saveState();
+  render();
+};
+
+function isGroupComplete(list) {
+  const hasCs = list.some(c => c.bucket === "pub_cs");
+  const nonCs = list.filter(c => c.bucket !== "pub_cs");
+  const nonCsDone = nonCs.every(c => state.checked[c.id]);
+  if (!hasCs) return nonCsDone;
+  const csDone = list.some(c => c.bucket === "pub_cs" && state.checked[c.id]);
+  return nonCsDone && csDone;
+}
+
+function toggleListSmart(list) {
+  const allDone = isGroupComplete(list);
+  if (allDone) {
+    for (const c of list) delete state.checked[c.id];
+  } else {
+    const csAlready = list.some(c => c.bucket === "pub_cs" && state.checked[c.id]);
+    for (const c of list) {
+      if (c.bucket === "pub_cs") {
+        if (!csAlready && c.code === "008501101119") state.checked[c.id] = true; // 默认勾Python，可随时改勾C语言
+      } else {
+        state.checked[c.id] = true;
+      }
+    }
+  }
+}
+
+window.toggleGroup = function(secId) {
+  let list = [];
+  if (secId === "sec-pub") list = COURSES.filter(c => c.layer === "公共基础及通识教育层面" && !c.repeatable);
+  else if (secId === "sec-disc") list = COURSES.filter(c => c.bucket === "disc_req");
+  else if (secId === "sec-prof-req") list = COURSES.filter(c => c.bucket === "prof_req");
+  else if (secId === "sec-skill-req") list = COURSES.filter(c => c.bucket === "skill_req");
+
+  toggleListSmart(list);
+  saveState();
+  render();
+};
+
+window.toggleSemesterReq = function(semKey) {
+  const reqList = COURSES.filter(c => c.semGrp === semKey && c.req === "必修" && !c.repeatable);
+  toggleListSmart(reqList);
+  saveState();
+  render();
+};
+
+window.adjustGenEdQuick = function(delta) {
+  state.genEdQuickCredits = Math.max(0, Math.round((Number(state.genEdQuickCredits || 0) + delta) * 10) / 10);
+  saveState();
+  render();
+};
+
+window.toggleGenEdMod = function(key) {
+  state.genEdModules[key] = !state.genEdModules[key];
+  saveState();
+  render();
+};
+
+window.addGenEdItem = function(ev) {
+  ev.preventDefault();
+  const name = document.getElementById("geName").value.trim() || "通识选修课";
+  const mod = document.getElementById("geMod").value;
+  const credits = parseFloat(document.getElementById("geCred").value) || 2;
+  const aesthetic = document.getElementById("geAesthetic").checked;
+  state.genEdItems.push({ id: "ge_" + Date.now(), name, module: mod, credits, aesthetic });
+  saveState();
+  render();
+  showToast(`已添加通识课：${name}（${fmt(credits)}学分）`);
+};
+
+window.removeGenEd = function(id) {
+  state.genEdItems = state.genEdItems.filter(it => it.id !== id);
+  saveState();
+  render();
+};
+
+window.adjustDev = function(field, delta) {
+  state.dev[field] = Math.max(0, Math.round((Number(state.dev[field] || 0) + delta) * 10) / 10);
+  saveState();
+  render();
+};
+
+window.toggleDevFull = function(field, fullVal) {
+  state.dev[field] = Number(state.dev[field] || 0) >= fullVal ? 0 : fullVal;
+  saveState();
+  render();
+};
+
+window.adjustIntl = function(delta) {
+  state.intlCredits = Math.max(0, Math.round((Number(state.intlCredits || 0) + delta) * 10) / 10);
+  saveState();
+  render();
+};
+
+window.jumpTo = function(secId) {
+  if (state.view !== "category" && secId.startsWith("sec-") && secId !== "sec-gened" && secId !== "sec-dev") {
+    state.view = "category";
+    syncToolbarUI();
+    render();
+  }
+  const el = document.getElementById(secId);
+  if (el) {
+    const y = el.getBoundingClientRect().top + window.scrollY - 68;
+    window.scrollTo({ top: y, behavior: "smooth" });
+  }
+};
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function syncToolbarUI() {
+  document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.view === state.view));
+  document.querySelectorAll(".chip").forEach(b => b.classList.toggle("active", b.dataset.filter === state.filter));
+}
+
+// 绑定顶栏与筛选控件
+document.querySelectorAll(".seg-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.view = btn.dataset.view;
+    syncToolbarUI();
+    render();
+  });
+});
+
+document.querySelectorAll(".chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.filter = btn.dataset.filter;
+    syncToolbarUI();
+    render();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  state.search = e.target.value;
+  render();
+});
+
+document.getElementById("btnExport").addEventListener("click", () => {
+  const payload = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    checked: state.checked,
+    extEngCount: state.extEngCount,
+    genEdItems: state.genEdItems,
+    genEdQuickCredits: state.genEdQuickCredits,
+    genEdModules: state.genEdModules,
+    dev: state.dev,
+    intlCredits: state.intlCredits
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "应用化学修读进度备份.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("已导出进度备份文件");
+});
+
+document.getElementById("btnImport").addEventListener("click", () => {
+  document.getElementById("fileImport").click();
+});
+
+document.getElementById("fileImport").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      state = {
+        ...structuredClone(DEFAULT_STATE),
+        ...parsed,
+        genEdModules: { ...DEFAULT_STATE.genEdModules, ...(parsed.genEdModules || {}) },
+        dev: { ...DEFAULT_STATE.dev, ...(parsed.dev || {}) },
+        view: state.view,
+        filter: state.filter,
+        search: state.search
+      };
+      saveState();
+      render();
+      showToast("进度导入成功");
+    } catch (err) {
+      showToast("导入失败：JSON 文件格式不正确");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (!confirm("确定要清空所有已勾选的课程和学分记录吗？")) return;
+  const { view, filter, search } = state;
+  state = { ...structuredClone(DEFAULT_STATE), view, filter, search };
+  saveState();
+  render();
+  showToast("已清空全部勾选记录");
+});
+
+render();
+</script>
+</body>
+</html>
