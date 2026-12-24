@@ -1397,7 +1397,6 @@ const SEMESTER_ORDER = [["一(秋)", "大一秋季学期 一(秋)"], ["一(春)"
 const STORAGE_KEY = "ouc_applied_chem_2024_progress_v1";
 const SEEN_VER_KEY = "ouc_applied_chem_2024_seen_ver";
 const APP_VERSION = "v1.3.1";
-const NOTICE_VERSION = "v1.3";
 
 const CHANGELOG = [
   {
@@ -2540,7 +2539,17 @@ window.openChangelogModal = function(isAutoNotice = false) {
   const hint = document.getElementById("modalFootHint");
   const btns = document.getElementById("modalFootBtns");
 
-  const entriesToShow = isAutoNotice ? CHANGELOG.slice(0, 2) : CHANGELOG;
+  let entriesToShow = CHANGELOG;
+  if (isAutoNotice) {
+    let seen = null;
+    try { seen = localStorage.getItem(SEEN_VER_KEY); } catch (e) {}
+    if (seen) {
+      const idx = CHANGELOG.findIndex(c => c.version === seen);
+      entriesToShow = idx > 0 ? CHANGELOG.slice(0, idx) : [CHANGELOG[0]];
+    } else {
+      entriesToShow = [CHANGELOG[0]];
+    }
+  }
   title.innerHTML = isAutoNotice
     ? `<span>本次更新（${APP_VERSION}）</span><span class="modal-tag">NEW</span>`
     : `<span>版本更新日志</span><span class="modal-tag">${APP_VERSION}</span>`;
@@ -2571,7 +2580,7 @@ window.openChangelogModal = function(isAutoNotice = false) {
 
 window.closeChangelogModal = function() {
   document.getElementById("changelogModal").classList.remove("open");
-  try { localStorage.setItem(SEEN_VER_KEY, NOTICE_VERSION); } catch (e) {}
+  try { localStorage.setItem(SEEN_VER_KEY, APP_VERSION); } catch (e) {}
 };
 
 document.addEventListener("keydown", e => {
@@ -2597,10 +2606,10 @@ if (typeof ResizeObserver !== "undefined") {
 render();
 syncToolbarHeight();
 
-// 新版本首次打开自动弹出一次更新提示框（关闭后写入 SEEN_VER_KEY，不再反复打扰）
+// 每次版本更新后首次打开自动弹出一次更新公告，关闭后记录当前版本号，直到下次更新再弹
 (function checkShowUpdateNotice() {
   try {
-    if (localStorage.getItem(SEEN_VER_KEY) !== NOTICE_VERSION) {
+    if (localStorage.getItem(SEEN_VER_KEY) !== APP_VERSION) {
       window.openChangelogModal(true);
     }
   } catch (e) {}
