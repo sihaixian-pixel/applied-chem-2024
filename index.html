@@ -316,61 +316,30 @@
     border-radius: 50%;
     background: currentColor;
   }
-
-  /* 模拟选课提示横幅 */
-  .sim-banner {
-    max-width: 1320px;
-    margin: 14px auto 0;
-    padding: 0 24px;
-  }
-  .sim-banner-inner {
-    background: var(--sim-bg);
-    border: 1.5px dashed var(--sim-border);
-    border-radius: var(--radius);
-    padding: 10px 16px;
-    display: flex;
-    flex-wrap: wrap;
+  .sim-ctrl-group {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px 16px;
-    font-size: 13px;
-    color: #7C3A00;
-  }
-  .sim-banner-inner.mode-on {
-    border-style: solid;
-    border-color: var(--sim);
-    background: #FFF3E0;
-  }
-  .sim-banner-actions {
-    display: flex;
+    gap: 6px;
     flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
   }
   .btn-sim-clear {
     border: 1px solid #E5A95E;
     background: #FFFFFF;
     color: #9A4800;
-    padding: 4px 10px;
-    border-radius: 5px;
-    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 12.5px;
     font-weight: 600;
     font-family: var(--font);
     cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
   }
   .btn-sim-clear:hover { background: #FEEAD0; border-color: var(--sim); }
-  .btn-sim-done {
-    border: 1px solid var(--sim);
-    background: var(--sim);
-    color: #FFFFFF;
-    padding: 4px 11px;
-    border-radius: 5px;
+  .btn-sim-clear-xs {
+    padding: 3px 9px;
     font-size: 12px;
-    font-weight: 600;
-    font-family: var(--font);
-    cursor: pointer;
+    border-radius: 5px;
   }
-  .btn-sim-done:hover { background: #A14D00; }
   .search-input {
     border: 1px solid var(--line-strong);
     border-radius: 6px;
@@ -395,16 +364,23 @@
     align-items: start;
   }
 
-  /* 课程分组面板 */
+  /* 课程分组面板（用 overflow: clip 保留圆角裁剪同时允许内部吸顶） */
   .section-block {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     margin-bottom: 16px;
-    overflow: hidden;
+    overflow: clip;
   }
   .section-block.is-met {
     border-color: var(--ok-border);
+  }
+  .section-sticky-head {
+    position: sticky;
+    top: var(--toolbar-h, 54px);
+    z-index: 15;
+    background: var(--surface);
+    box-shadow: 0 2px 6px rgba(19, 34, 56, 0.06);
   }
   .section-head {
     padding: 12px 16px;
@@ -416,7 +392,7 @@
     justify-content: space-between;
     gap: 8px 12px;
   }
-  .section-block.is-met > .section-head {
+  .section-block.is-met .section-head {
     background: #F1FAF5;
     border-bottom-color: var(--ok-border);
   }
@@ -887,7 +863,7 @@
   /* 右侧吸顶毕业学分核算面板 */
   .sidebar {
     position: sticky;
-    top: 66px;
+    top: calc(var(--toolbar-h, 54px) + 14px);
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -1287,6 +1263,7 @@
 
   @media print {
     .toolbar-wrap, .top-actions, .gened-form, .btn, .footer-star-box, .sim-banner, .modal-mask, .ver-badge { display: none !important; }
+    .section-sticky-head { position: static !important; box-shadow: none !important; }
     body { background: #FFFFFF; }
     .workspace { display: block; padding: 0; }
     .sidebar { position: static; margin-bottom: 16px; break-inside: avoid; }
@@ -1301,7 +1278,7 @@
     <div class="title-wrap">
       <h1>
         <span>应用化学方向（2024、2025级适用）修读进度自查表</span>
-        <button type="button" class="ver-badge" id="btnChangelog" title="查看版本更新日志">v1.3 更新日志</button>
+        <button type="button" class="ver-badge" id="btnChangelog" title="查看版本更新日志">v1.3.1 更新日志</button>
       </h1>
       <div class="title-sub">中国海洋大学 · 化学专业（070300，理学学士）｜已筛除海洋化学方向专属课程｜勾过的课自动保存在本机浏览器</div>
     </div>
@@ -1326,10 +1303,13 @@
         <button class="seg-btn active" data-view="category">按课程体系</button>
         <button class="seg-btn" data-view="semester">按学年学期</button>
       </div>
-      <button type="button" class="btn-sim-toggle" id="btnSimMode" title="开启后点击课程只做试算标记，不改动已修记录，随时一键清空">
-        <span class="sim-dot" aria-hidden="true"></span>
-        <span id="btnSimLabel">模拟选课</span>
-      </button>
+      <div class="sim-ctrl-group">
+        <button type="button" class="btn-sim-toggle" id="btnSimMode" title="开启后点击课程只做试算标记，不改动已修记录，随时一键清空">
+          <span class="sim-dot" aria-hidden="true"></span>
+          <span id="btnSimLabel">模拟选课</span>
+        </button>
+        <button type="button" class="btn-sim-clear" id="btnSimClearTop" style="display:none" onclick="clearSimulated()" title="一键清空全部模拟选课，不影响已修记录">一键清除模拟</button>
+      </div>
     </div>
 
     <div class="filter-bar">
@@ -1344,8 +1324,6 @@
     </div>
   </div>
 </div>
-
-<div class="sim-banner" id="simBanner" style="display:none"></div>
 
 <main class="workspace">
   <div id="mainContent"></div>
@@ -1391,7 +1369,7 @@
         好用请去 GitHub 点个 Star
       </a>
       <span class="footer-repo-hint">
-        <a href="javascript:void(0)" onclick="openChangelogModal(false)">版本更新日志 (v1.3)</a> · 发现课程或学分有误？<a href="https://github.com/sihaixian-pixel/applied-chem-2024/issues" target="_blank" rel="noopener noreferrer">提交反馈</a>
+        <a href="javascript:void(0)" onclick="openChangelogModal(false)">版本更新日志 (v1.3.1)</a> · 发现课程或学分有误？<a href="https://github.com/sihaixian-pixel/applied-chem-2024/issues" target="_blank" rel="noopener noreferrer">提交反馈</a>
       </span>
     </div>
   </div>
@@ -1418,13 +1396,23 @@ const COURSES = [{"id": "c_1_008101101031", "idx": 1, "layer": "公共基础及�
 const SEMESTER_ORDER = [["一(秋)", "大一秋季学期 一(秋)"], ["一(春)", "大一春季学期 一(春)"], ["一(夏)", "大一夏季学期 一(夏)"], ["二(秋)", "大二秋季学期 二(秋)"], ["二(春)", "大二春季学期 二(春)"], ["二(夏)", "大二夏季学期 二(夏)"], ["三(秋)", "大三秋季学期 三(秋)"], ["三(春)", "大三春季学期 三(春)"], ["三(夏)", "大三夏季学期 三(夏)"], ["四(秋)", "大四秋季学期 四(秋)"], ["四(春)", "大四春季学期 四(春)"], ["四(夏)", "大四夏季学期 四(夏)"], ["四年弹性修读", "四年不断线 / 弹性修读课程"]];
 const STORAGE_KEY = "ouc_applied_chem_2024_progress_v1";
 const SEEN_VER_KEY = "ouc_applied_chem_2024_seen_ver";
-const APP_VERSION = "v1.3";
+const APP_VERSION = "v1.3.1";
+const NOTICE_VERSION = "v1.3";
 
 const CHANGELOG = [
   {
-    version: "v1.3",
+    version: "v1.3.1",
     date: "2026-12-24",
     latest: true,
+    items: [
+      "<strong>课程分组标题与选修进度栏吸顶固定：</strong>上下滚动浏览长课程列表或模拟选课时，当前模块的标题、模拟加分状态与进度条会自动固定在顶部筛选栏下方，随时看清选修学分够不够。",
+      "<strong>模拟操作整合进吸顶工具栏：</strong>将「继续模拟 / 退出模拟」与「一键清除模拟」直接收拢到顶部「模拟选课」按钮旁，去掉冗余提示条，滚动页面时随手可点。"
+    ]
+  },
+  {
+    version: "v1.3",
+    date: "2026-12-24",
+    latest: false,
     items: [
       "<strong>新增「模拟选课」试算模式：</strong>点顶部橙色「模拟选课」即可试选未修课程（橙色虚线区分），实时预览选修与总学分达标情况，<strong>绝不改动已修记录</strong>，随时一键清空模拟。",
       "<strong>大学英语拆分为两种实际路线：</strong>支持在「常规：大英Ⅰ～Ⅳ」与「分级：大英Ⅲ、Ⅳ + 拓展类×2」间一键切换，各按 8 学分精准核算，不再混排多余课程。",
@@ -1827,19 +1815,21 @@ function renderGenEdBlock(p) {
 
   return `
     <section class="section-block ${met ? "is-met" : ""}" id="sec-gened">
-      <div class="section-head">
-        <div>
-          <div class="sec-title-row">
-            <h2 class="sec-title">通识教育选修课程</h2>
-            <span class="tag tag-elec">选修</span>
+      <div class="section-sticky-head">
+        <div class="section-head">
+          <div>
+            <div class="sec-title-row">
+              <h2 class="sec-title">通识教育选修课程</h2>
+              <span class="tag tag-elec">选修</span>
+            </div>
+            <div class="sec-desc">最低要求9学分：三个模块各至少修1门，其中至少2学分须为美育类课程</div>
           </div>
-          <div class="sec-desc">最低要求9学分：三个模块各至少修1门，其中至少2学分须为美育类课程</div>
+          <div class="sec-right">
+            <span class="status-pill ${met ? "met" : "elective-pending"}">${pillText}</span>
+          </div>
         </div>
-        <div class="sec-right">
-          <span class="status-pill ${met ? "met" : "elective-pending"}">${pillText}</span>
-        </div>
+        ${renderElectiveMeter(p.genEd.raw, 9)}
       </div>
-      ${renderElectiveMeter(p.genEd.raw, 9)}
       <div class="custom-body">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
           <span style="font-size:13px;color:var(--ink-soft);">快速登记通识已修学分（不想逐门填课名可直接点加减）：</span>
@@ -2063,20 +2053,22 @@ function renderCategoryView(p) {
 
     parts.push(`
       <section class="section-block ${met ? "is-met" : (simMet ? "is-sim-met" : "")}" id="${sec.id}">
-        <div class="section-head">
-          <div>
-            <div class="sec-title-row">
-              <h2 class="sec-title">${sec.title}</h2>
+        <div class="section-sticky-head">
+          <div class="section-head">
+            <div>
+              <div class="sec-title-row">
+                <h2 class="sec-title">${sec.title}</h2>
+              </div>
+              <div class="sec-desc">${sec.desc}</div>
             </div>
-            <div class="sec-desc">${sec.desc}</div>
+            <div class="sec-right">
+              ${simPill}
+              <span class="status-pill ${pillClass}">${pillText}</span>
+              ${batchBtn}
+            </div>
           </div>
-          <div class="sec-right">
-            ${simPill}
-            <span class="status-pill ${pillClass}">${pillText}</span>
-            ${batchBtn}
-          </div>
+          ${sec.isElective ? renderElectiveMeter(sec.rawCredits, sec.reqCredits, sec.simRawCredits) : ""}
         </div>
-        ${sec.isElective ? renderElectiveMeter(sec.rawCredits, sec.reqCredits, sec.simRawCredits) : ""}
         <div class="course-list-head">
           <span></span>
           <span>课程名称与信息</span>
@@ -2111,15 +2103,17 @@ function renderSemesterView(p) {
 
     parts.push(`
       <section class="section-block ${allReqChecked && reqList.length > 0 ? "is-met" : ""}" id="sem-${semKey}">
-        <div class="section-head">
-          <div>
-            <div class="sec-title-row">
-              <h2 class="sec-title">${semLabel}</h2>
+        <div class="section-sticky-head">
+          <div class="section-head">
+            <div>
+              <div class="sec-title-row">
+                <h2 class="sec-title">${semLabel}</h2>
+              </div>
+              <div class="sec-desc">本学期已勾选 ${fmt(semDoneCredits)} 学分（必修进度 ${doneReqCount}/${reqTargetCount} 门）</div>
             </div>
-            <div class="sec-desc">本学期已勾选 ${fmt(semDoneCredits)} 学分（必修进度 ${doneReqCount}/${reqTargetCount} 门）</div>
-          </div>
-          <div class="sec-right">
-            ${(reqList.length && !state.simMode) ? `<button type="button" class="btn btn-light btn-xs" onclick="toggleSemesterReq('${semKey}')">${allReqChecked ? "取消本学期必修" : "一键勾本学期必修"}</button>` : ""}
+            <div class="sec-right">
+              ${(reqList.length && !state.simMode) ? `<button type="button" class="btn btn-light btn-xs" onclick="toggleSemesterReq('${semKey}')">${allReqChecked ? "取消本学期必修" : "一键勾本学期必修"}</button>` : ""}
+            </div>
           </div>
         </div>
         <div class="course-list-head">
@@ -2160,7 +2154,7 @@ function renderSidebar(p) {
     simBox.innerHTML = `
       <div class="hero-sim-top">
         <span>模拟选课：${p.sim.count} 门（+${fmt(p.sim.rawTotal)} 学分）</span>
-        <button type="button" class="btn-sim-clear" onclick="clearSimulated()">清空模拟</button>
+        <button type="button" class="btn-sim-clear btn-sim-clear-xs" onclick="clearSimulated()">清空模拟</button>
       </div>
       <div class="hero-sim-sub">
         <span>模拟后有效：<strong>${fmt(p.sim.projTotalEff)}</strong> / 158 分</span>
@@ -2240,42 +2234,22 @@ function renderSidebar(p) {
 }
 
 function renderSimBanner(p) {
-  const banner = document.getElementById("simBanner");
   const btn = document.getElementById("btnSimMode");
   const lbl = document.getElementById("btnSimLabel");
+  const clearTop = document.getElementById("btnSimClearTop");
   const chipSim = document.getElementById("chipSim");
 
   document.body.classList.toggle("sim-mode", state.simMode);
   btn.classList.toggle("active", state.simMode);
-  lbl.textContent = state.simMode ? "退出模拟选课" : (p.sim.count > 0 ? `模拟选课 (${p.sim.count})` : "模拟选课");
-  chipSim.textContent = p.sim.count > 0 ? `模拟计划 (${p.sim.count})` : "模拟计划";
-
-  if (!state.simMode && p.sim.count === 0) {
-    banner.style.display = "none";
-    banner.innerHTML = "";
-    return;
-  }
-
-  banner.style.display = "block";
   if (state.simMode) {
-    banner.innerHTML = `
-      <div class="sim-banner-inner mode-on">
-        <span><strong>模拟选课模式已开启：</strong>现在点击任意未修课程只会标为橙色「模拟选课」，<strong>绝不改动已修记录</strong>。当前已模拟 <strong>${p.sim.count} 门（+${fmt(p.sim.rawTotal)} 学分）</strong>。</span>
-        <div class="sim-banner-actions">
-          ${p.sim.count > 0 ? `<button type="button" class="btn-sim-clear" onclick="clearSimulated()">一键清空模拟</button>` : ""}
-          <button type="button" class="btn-sim-done" onclick="toggleSimMode()">退出模拟模式</button>
-        </div>
-      </div>`;
+    lbl.textContent = p.sim.count > 0 ? `退出模拟 (${p.sim.count}门 +${fmt(p.sim.rawTotal)}分)` : "退出模拟模式";
   } else {
-    banner.innerHTML = `
-      <div class="sim-banner-inner">
-        <span>当前保留有 <strong>${p.sim.count} 门模拟选课（+${fmt(p.sim.rawTotal)} 学分）</strong>，未计入正式已修学分；点击下方按钮可继续调整或一键清除。</span>
-        <div class="sim-banner-actions">
-          <button type="button" class="btn-sim-clear" onclick="toggleSimMode()">继续模拟选课</button>
-          <button type="button" class="btn-sim-clear" onclick="clearSimulated()">一键清空模拟</button>
-        </div>
-      </div>`;
+    lbl.textContent = p.sim.count > 0 ? `继续模拟 (${p.sim.count}门)` : "模拟选课";
   }
+  if (clearTop) {
+    clearTop.style.display = p.sim.count > 0 ? "inline-block" : "none";
+  }
+  chipSim.textContent = p.sim.count > 0 ? `模拟计划 (${p.sim.count})` : "模拟计划";
 }
 
 function render() {
@@ -2442,7 +2416,9 @@ window.jumpTo = function(secId) {
   }
   const el = document.getElementById(secId);
   if (el) {
-    const y = el.getBoundingClientRect().top + window.scrollY - 68;
+    const tb = document.querySelector(".toolbar-wrap");
+    const offset = (tb ? tb.offsetHeight : 54) + 12;
+    const y = el.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: y, behavior: "smooth" });
   }
 };
@@ -2564,7 +2540,7 @@ window.openChangelogModal = function(isAutoNotice = false) {
   const hint = document.getElementById("modalFootHint");
   const btns = document.getElementById("modalFootBtns");
 
-  const entriesToShow = isAutoNotice ? [CHANGELOG[0]] : CHANGELOG;
+  const entriesToShow = isAutoNotice ? CHANGELOG.slice(0, 2) : CHANGELOG;
   title.innerHTML = isAutoNotice
     ? `<span>本次更新（${APP_VERSION}）</span><span class="modal-tag">NEW</span>`
     : `<span>版本更新日志</span><span class="modal-tag">${APP_VERSION}</span>`;
@@ -2595,7 +2571,7 @@ window.openChangelogModal = function(isAutoNotice = false) {
 
 window.closeChangelogModal = function() {
   document.getElementById("changelogModal").classList.remove("open");
-  try { localStorage.setItem(SEEN_VER_KEY, APP_VERSION); } catch (e) {}
+  try { localStorage.setItem(SEEN_VER_KEY, NOTICE_VERSION); } catch (e) {}
 };
 
 document.addEventListener("keydown", e => {
@@ -2605,12 +2581,26 @@ document.addEventListener("keydown", e => {
   }
 });
 
+// 动态同步顶部筛选栏高度，确保吸顶分组标题与进度条始终紧贴筛选栏下方、不遮挡
+function syncToolbarHeight() {
+  const tb = document.querySelector(".toolbar-wrap");
+  if (tb) {
+    document.documentElement.style.setProperty("--toolbar-h", tb.offsetHeight + "px");
+  }
+}
+window.addEventListener("resize", syncToolbarHeight);
+if (typeof ResizeObserver !== "undefined") {
+  const tbEl = document.querySelector(".toolbar-wrap");
+  if (tbEl) new ResizeObserver(syncToolbarHeight).observe(tbEl);
+}
+
 render();
+syncToolbarHeight();
 
 // 新版本首次打开自动弹出一次更新提示框（关闭后写入 SEEN_VER_KEY，不再反复打扰）
 (function checkShowUpdateNotice() {
   try {
-    if (localStorage.getItem(SEEN_VER_KEY) !== APP_VERSION) {
+    if (localStorage.getItem(SEEN_VER_KEY) !== NOTICE_VERSION) {
       window.openChangelogModal(true);
     }
   } catch (e) {}
