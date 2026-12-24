@@ -101,6 +101,94 @@
   .btn-xs { padding: 3px 9px; font-size: 12px; border-radius: 5px; }
   .btn-danger-ghost { color: #FFD2D2; border-color: rgba(255,180,180,0.35); }
   .btn-danger-ghost:hover { background: rgba(220,38,38,0.28); border-color: rgba(255,180,180,0.65); }
+  .btn-star {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: #FDE68A;
+    border-color: rgba(253,230,138,0.45);
+    background: rgba(253,230,138,0.1);
+    font-weight: 500;
+  }
+  .btn-star:hover {
+    background: rgba(253,230,138,0.22);
+    border-color: rgba(253,230,138,0.75);
+    color: #FEF3C7;
+  }
+  .btn-star svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* 页脚声明与开源信息 */
+  .page-footer {
+    max-width: 1320px;
+    margin: 0 auto 40px;
+    padding: 0 24px;
+  }
+  .footer-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px 24px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .footer-text {
+    flex: 1;
+    min-width: 260px;
+  }
+  .footer-text p { margin: 0 0 6px; }
+  .footer-text p:last-child { margin-bottom: 0; }
+  .footer-text strong { color: var(--ink-soft); }
+  .footer-star-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .footer-star-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1px solid #E5C158;
+    background: #FFFBEB;
+    color: #92400E;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .footer-star-link:hover {
+    background: #FEF3C7;
+    border-color: #D97706;
+  }
+  .footer-star-link svg {
+    width: 15px;
+    height: 15px;
+    fill: #D97706;
+  }
+  .footer-repo-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .footer-repo-hint a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .footer-repo-hint a:hover { text-decoration: underline; }
 
   /* 筛选与视图切换条 */
   .toolbar-wrap {
@@ -781,10 +869,12 @@
     .tag-sem-inline { display: inline-block; }
     .dev-grid { grid-template-columns: minmax(0, 1fr); }
     .gened-form input[type="text"] { min-width: 0 !important; width: 100%; }
+    .page-footer { padding: 0 12px; }
+    .footer-star-box { align-items: flex-start; }
   }
 
   @media print {
-    .toolbar-wrap, .top-actions, .gened-form, .btn { display: none !important; }
+    .toolbar-wrap, .top-actions, .gened-form, .btn, .footer-star-box { display: none !important; }
     body { background: #FFFFFF; }
     .workspace { display: block; padding: 0; }
     .sidebar { position: static; margin-bottom: 16px; break-inside: avoid; }
@@ -801,6 +891,10 @@
       <div class="title-sub">中国海洋大学 · 化学专业（070300，理学学士）｜已筛除海洋化学方向专属课程｜勾过的课自动保存在本机浏览器</div>
     </div>
     <div class="top-actions">
+      <a class="btn btn-star" href="https://github.com/sihaixian-pixel/applied-chem-2024" target="_blank" rel="noopener noreferrer" title="觉得好用欢迎去 GitHub 点个 Star">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+        点个 Star
+      </a>
       <button class="btn" id="btnExport">导出进度备份</button>
       <button class="btn" id="btnImport">导入进度</button>
       <input type="file" id="fileImport" accept=".json" style="display:none">
@@ -856,6 +950,24 @@
     </div>
   </aside>
 </main>
+
+<footer class="page-footer">
+  <div class="footer-card">
+    <div class="footer-text">
+      <p><strong>使用声明：</strong>本页面依据中国海洋大学《化学专业人才培养方案（从2024级本科生开始执行）》整理，已筛除海洋化学方向专属课程，仅供 2024、2025 级应用化学方向同学进行日常选课规划与学分进度自查参考。如遇培养方案修订、课程替代或毕业资格审核细则调整，请以学校教务系统及学院最新官方文件为准。</p>
+      <p><strong>隐私说明：</strong>所有勾选状态与自定义通识记录仅保存在当前设备的浏览器本地（localStorage），不向任何服务器上传数据；更换设备或清理浏览器缓存前，可通过顶部“导出进度备份”保存记录。</p>
+    </div>
+    <div class="footer-star-box">
+      <a class="footer-star-link" href="https://github.com/sihaixian-pixel/applied-chem-2024" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+        好用请去 GitHub 点个 Star
+      </a>
+      <span class="footer-repo-hint">
+        发现课程或学分有误？<a href="https://github.com/sihaixian-pixel/applied-chem-2024/issues" target="_blank" rel="noopener noreferrer">提交反馈</a>
+      </span>
+    </div>
+  </div>
+</footer>
 
 <div class="toast" id="toast"></div>
 
